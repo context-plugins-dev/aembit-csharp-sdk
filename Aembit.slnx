@@ -1,0 +1,5 @@
+<Solution>
+    <Folder Name="/src/">
+        <Project Path="src/Aembit/Aembit.csproj" />
+    </Folder>
+</Solution>

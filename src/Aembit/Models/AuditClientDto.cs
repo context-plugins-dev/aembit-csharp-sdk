@@ -1,0 +1,23 @@
+using System.Text.Json.Serialization;
+
+namespace Aembit.Models;
+
+/// <summary>
+/// DTO for the Client details of an Aembit Audit Log
+/// </summary>
+public record AuditClientDto
+{
+    /// <summary>
+    /// IP Address of the remote client
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("ipAddress")]
+    public string? IpAddress { get; init; }
+
+    /// <summary>
+    /// HTTP User Agent of the remote client
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("userAgent")]
+    public UserAgentDto2? UserAgent { get; init; }
+}
