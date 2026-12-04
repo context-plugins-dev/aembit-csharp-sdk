@@ -5,7 +5,7 @@ using Aembit.Core.Enum;
 namespace Aembit.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<CredentialProviderIntegrationType>))]
-public sealed record CredentialProviderIntegrationType : OpenStringEnum<CredentialProviderIntegrationType>
+public sealed class CredentialProviderIntegrationType : OpenStringEnum<CredentialProviderIntegrationType>
 {
     private CredentialProviderIntegrationType(string value) : base(value)
     {

@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
@@ -13,14 +14,22 @@ public record TrustProviderMatchRuleDto
     /// </summary>
     [JsonPropertyName("attribute")]
     [MinLength(1)]
-    public required string Attribute { get; init; }
+    public required string Attribute
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Match Rule Attribute Value
     /// </summary>
     [JsonPropertyName("value")]
     [MinLength(1)]
-    public required string Value { get; init; }
+    public required string Value
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Match Rule Attribute Key

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 
 namespace Aembit.Models;
 
@@ -19,7 +20,11 @@ public record StandaloneCertificateRequestDto
     /// </summary>
     [JsonPropertyName("name")]
     [StringLength(128, MinimumLength = 1)]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Description of the Entity
@@ -65,4 +70,44 @@ public record StandaloneCertificateRequestDto
     /// </summary>
     [JsonPropertyName("leafLifetime")]
     public required int LeafLifetime { get; init; }
+
+    public virtual bool Equals(StandaloneCertificateRequestDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ExternalId.ValueEquals(other.ExternalId)
+            && Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && IsActive.ValueEquals(other.IsActive)
+            && Tags.ValueEquals(other.Tags)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && ModifiedAt.ValueEquals(other.ModifiedAt)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && ModifiedBy.ValueEquals(other.ModifiedBy)
+            && ResourceSet.ValueEquals(other.ResourceSet)
+            && LeafLifetime.ValueEquals(other.LeafLifetime);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ExternalId);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(IsActive);
+        hash.AddValue(Tags);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(ModifiedAt);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(ModifiedBy);
+        hash.AddValue(ResourceSet);
+        hash.AddValue(LeafLifetime);
+
+        return hash.ToHashCode();
+    }
 }

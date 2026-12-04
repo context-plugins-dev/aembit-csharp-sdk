@@ -1,18 +1,24 @@
 using System;
 using System.Net.Http;
+using System.Threading;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 
 namespace Aembit;
 
 public static class ServiceCollectionExtensions
 {
+    public const string HttpClientName = nameof(AembitClient);
+
     extension(IServiceCollection services)
     {
-        public IServiceCollection AddAembitClient(Action<AembitClientOptions>? configure = null)
+        public IHttpClientBuilder AddAembitClient(Action<AembitClientOptions>? configure = null)
         {
-            services.AddHttpClient();
-            services.AddSingleton(sp =>
+            var httpClientBuilder = services.AddHttpClient(HttpClientName)
+                .ConfigureHttpClient(static httpClient => httpClient.Timeout = Timeout.InfiniteTimeSpan)
+                .SetHandlerLifetime(Timeout.InfiniteTimeSpan);
+            services.TryAddSingleton(sp =>
             {
                 var options = new AembitClientOptions
                 {
@@ -24,11 +30,10 @@ public static class ServiceCollectionExtensions
                     {
                         LoggerFactory = options.Logging.LoggerFactory ?? sp.GetService<ILoggerFactory>()
                     };
-                var httpClientFactory = sp.GetRequiredService<IHttpClientFactory>();
-                var httpClient = httpClientFactory.CreateClient();
+                var httpClient = sp.GetRequiredService<IHttpClientFactory>().CreateClient(HttpClientName);
                 return new AembitClient(httpClient, options);
             });
-            return services;
+            return httpClientBuilder;
         }
     }
 }

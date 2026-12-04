@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
@@ -14,14 +15,22 @@ public record AzureEntraFederationCredentialProviderIntegrationDtoProperties
     [JsonPropertyName("audience")]
     [MinLength(1)]
     [RegularExpression("^\\S+$")]
-    public required string Audience { get; init; }
+    public required string Audience
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Subject of the federated OIDC token to authenticate against Azure Entra ID
     /// </summary>
     [JsonPropertyName("subject")]
     [MinLength(1)]
-    public required string Subject { get; init; }
+    public required string Subject
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Tenant ID of the Azure Entra ID to authenticate against Azure Key Vault
@@ -29,7 +38,11 @@ public record AzureEntraFederationCredentialProviderIntegrationDtoProperties
     [JsonPropertyName("azureTenant")]
     [MinLength(1)]
     [RegularExpression("^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$")]
-    public required string AzureTenant { get; init; }
+    public required string AzureTenant
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Client ID of the Azure application to authenticate against Azure Key Vault
@@ -37,7 +50,11 @@ public record AzureEntraFederationCredentialProviderIntegrationDtoProperties
     [JsonPropertyName("clientId")]
     [MinLength(1)]
     [RegularExpression("^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$")]
-    public required string ClientId { get; init; }
+    public required string ClientId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Name of the Azure Key Vault to fetch secrets from
@@ -45,7 +62,11 @@ public record AzureEntraFederationCredentialProviderIntegrationDtoProperties
     [JsonPropertyName("keyVaultName")]
     [MinLength(1)]
     [RegularExpression("^[a-zA-Z](?!.*--)[a-zA-Z0-9-]{1,22}[a-zA-Z0-9]$")]
-    public required string KeyVaultName { get; init; }
+    public required string KeyVaultName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Indicates whether to fetch and populate the names of secrets on Azure Key Vault Value Credential Provider UI

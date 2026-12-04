@@ -13,7 +13,11 @@ public record TrustProviderSecretSlimDto
 
     [JsonPropertyName("secret")]
     [MinLength(1)]
-    public required string Secret { get; init; }
+    public required string Secret
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("type")]

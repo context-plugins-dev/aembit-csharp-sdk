@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
@@ -13,7 +14,11 @@ public record TokenDto
     /// </summary>
     [JsonPropertyName("accessToken")]
     [MinLength(1)]
-    public required string AccessToken { get; init; }
+    public required string AccessToken
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Refresh token to obtain new access tokens for future API authentication requests
@@ -27,7 +32,11 @@ public record TokenDto
     /// </summary>
     [JsonPropertyName("tokenType")]
     [MinLength(1)]
-    public required string TokenType { get; init; }
+    public required string TokenType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Token expiration time in seconds from issuance

@@ -37,7 +37,11 @@ public record CpGitLabManagedAccountDtoProperties
     /// </summary>
     [JsonPropertyName("scope")]
     [MinLength(1)]
-    public required string Scope { get; init; }
+    public required string Scope
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// GitLab user ID of the Managed Service Account.

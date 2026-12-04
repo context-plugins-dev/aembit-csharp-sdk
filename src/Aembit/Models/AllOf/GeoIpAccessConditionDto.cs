@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(GeoIpAccessConditionDtoConverter))]
 public record GeoIpAccessConditionDto
 {
-    public required AccessConditionV2Dto AccessConditionV2Dto { get; init; }
+    public required AccessConditionV2Dto AccessConditionV2Dto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required GeoIpAccessConditionDtoProperties GeoIpAccessConditionDtoProperties { get; init; }
+    public required GeoIpAccessConditionDtoProperties GeoIpAccessConditionDtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out AccessConditionV2Dto accessConditionV2Dto,
         out GeoIpAccessConditionDtoProperties geoIpAccessConditionDtoProperties)
@@ -52,10 +60,10 @@ file class GeoIpAccessConditionDtoConverter : JsonConverter<GeoIpAccessCondition
     {
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
-        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.AccessConditionV2Dto, options), written);
         writer.WriteUnwritten(
             JsonSerializer.SerializeToElement(value.GeoIpAccessConditionDtoProperties, options),
             written);
+        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.AccessConditionV2Dto, options), written);
         writer.WriteEndObject();
     }
 }

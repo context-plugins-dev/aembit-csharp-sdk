@@ -29,7 +29,7 @@ public sealed class DiscoveryIntegration
     /// Delete an Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteDiscoveryIntegrationError"/> when the server returns an error response.</exception>
@@ -56,7 +56,7 @@ public sealed class DiscoveryIntegration
     /// Get an Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="DiscoveryIntegrationDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetDiscoveryIntegrationError"/> when the server returns an error response.</exception>
@@ -83,7 +83,7 @@ public sealed class DiscoveryIntegration
     /// Get a page of Integrations
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="DiscoveryIntegrationListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetDiscoveryIntegrationsError"/> when the server returns an error response.</exception>
@@ -115,7 +115,7 @@ public sealed class DiscoveryIntegration
     /// Patch an Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="DiscoveryIntegrationDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchDiscoveryIntegrationError"/> when the server returns an error response.</exception>
@@ -142,7 +142,7 @@ public sealed class DiscoveryIntegration
     /// Create an Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="DiscoveryIntegrationDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostDiscoveryIntegrationError"/> when the server returns an error response.</exception>
@@ -169,7 +169,7 @@ public sealed class DiscoveryIntegration
     /// Update an Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="DiscoveryIntegrationDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutDiscoveryIntegrationError"/> when the server returns an error response.</exception>

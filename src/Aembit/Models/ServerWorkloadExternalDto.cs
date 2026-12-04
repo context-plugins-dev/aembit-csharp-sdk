@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 
 namespace Aembit.Models;
 
@@ -19,7 +20,11 @@ public record ServerWorkloadExternalDto
     /// </summary>
     [JsonPropertyName("name")]
     [StringLength(128, MinimumLength = 1)]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Description of the Entity
@@ -64,7 +69,11 @@ public record ServerWorkloadExternalDto
     /// Service Endpoint of the Server Workload
     /// </summary>
     [JsonPropertyName("serviceEndpoint")]
-    public required WorkloadServiceEndpointDto2 ServiceEndpoint { get; init; }
+    public required WorkloadServiceEndpointDtoServerWorkloadExternalDto ServiceEndpoint
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Type of Server Workload
@@ -79,4 +88,48 @@ public record ServerWorkloadExternalDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("accessPolicyCount")]
     public int? AccessPolicyCount { get; init; }
+
+    public virtual bool Equals(ServerWorkloadExternalDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ExternalId.ValueEquals(other.ExternalId)
+            && Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && IsActive.ValueEquals(other.IsActive)
+            && Tags.ValueEquals(other.Tags)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && ModifiedAt.ValueEquals(other.ModifiedAt)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && ModifiedBy.ValueEquals(other.ModifiedBy)
+            && ResourceSet.ValueEquals(other.ResourceSet)
+            && ServiceEndpoint.ValueEquals(other.ServiceEndpoint)
+            && Type.ValueEquals(other.Type)
+            && AccessPolicyCount.ValueEquals(other.AccessPolicyCount);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ExternalId);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(IsActive);
+        hash.AddValue(Tags);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(ModifiedAt);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(ModifiedBy);
+        hash.AddValue(ResourceSet);
+        hash.AddValue(ServiceEndpoint);
+        hash.AddValue(Type);
+        hash.AddValue(AccessPolicyCount);
+
+        return hash.ToHashCode();
+    }
 }

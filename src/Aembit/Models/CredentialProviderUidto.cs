@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 
 namespace Aembit.Models;
 
@@ -19,7 +20,11 @@ public record CredentialProviderUidto
     /// </summary>
     [JsonPropertyName("name")]
     [StringLength(128, MinimumLength = 1)]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Description of the Entity
@@ -65,7 +70,11 @@ public record CredentialProviderUidto
     /// </summary>
     [JsonPropertyName("type")]
     [MinLength(1)]
-    public required string Type { get; init; }
+    public required string Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Credential Provider Role for use with Aembit Access Token type Credential Providers
@@ -101,4 +110,54 @@ public record CredentialProviderUidto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("accessPolicyCount")]
     public int? AccessPolicyCount { get; init; }
+
+    public virtual bool Equals(CredentialProviderUidto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ExternalId.ValueEquals(other.ExternalId)
+            && Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && IsActive.ValueEquals(other.IsActive)
+            && Tags.ValueEquals(other.Tags)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && ModifiedAt.ValueEquals(other.ModifiedAt)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && ModifiedBy.ValueEquals(other.ModifiedBy)
+            && ResourceSet.ValueEquals(other.ResourceSet)
+            && Type.ValueEquals(other.Type)
+            && RoleId.ValueEquals(other.RoleId)
+            && LifetimeTimeSpanSeconds.ValueEquals(other.LifetimeTimeSpanSeconds)
+            && LifetimeExpiration.ValueEquals(other.LifetimeExpiration)
+            && ProviderDetailJson.ValueEquals(other.ProviderDetailJson)
+            && AccessPolicyCount.ValueEquals(other.AccessPolicyCount);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ExternalId);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(IsActive);
+        hash.AddValue(Tags);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(ModifiedAt);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(ModifiedBy);
+        hash.AddValue(ResourceSet);
+        hash.AddValue(Type);
+        hash.AddValue(RoleId);
+        hash.AddValue(LifetimeTimeSpanSeconds);
+        hash.AddValue(LifetimeExpiration);
+        hash.AddValue(ProviderDetailJson);
+        hash.AddValue(AccessPolicyCount);
+
+        return hash.ToHashCode();
+    }
 }

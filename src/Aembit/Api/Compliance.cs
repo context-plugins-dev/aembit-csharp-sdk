@@ -29,7 +29,7 @@ public sealed class Compliance
     /// <summary>
     /// Gets global compliance settings
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="SettingDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetComplianceSettingsError"/> when the server returns an error response.</exception>
@@ -55,7 +55,7 @@ public sealed class Compliance
     /// Updates a global compliance setting
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SettingDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateComplianceSettingError"/> when the server returns an error response.</exception>

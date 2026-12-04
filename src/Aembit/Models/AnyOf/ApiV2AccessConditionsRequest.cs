@@ -132,6 +132,73 @@ public record ApiV2AccessConditionsRequest
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(ApiV2AccessConditionsRequest)} holds no value.");
     }
+
+    public virtual bool Equals(ApiV2AccessConditionsRequest? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetAccessConditionV2Dto(out var value) => other.TryGetAccessConditionV2Dto(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetCrowdStrikeAccessConditionDto(out var value) => other.TryGetCrowdStrikeAccessConditionDto(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetWizAccessConditionDto(out var value) => other.TryGetWizAccessConditionDto(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetGeoIpAccessConditionDto(out var value) => other.TryGetGeoIpAccessConditionDto(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetTimeAccessConditionDto(out var value) => other.TryGetTimeAccessConditionDto(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetAccessConditionV2Dto(out var accessConditionV2DtoValue))
+        {
+            hash.Add(0);
+            hash.AddValue(accessConditionV2DtoValue);
+        }
+        else if (TryGetCrowdStrikeAccessConditionDto(out var crowdStrikeAccessConditionDtoValue))
+        {
+            hash.Add(1);
+            hash.AddValue(crowdStrikeAccessConditionDtoValue);
+        }
+        else if (TryGetWizAccessConditionDto(out var wizAccessConditionDtoValue))
+        {
+            hash.Add(2);
+            hash.AddValue(wizAccessConditionDtoValue);
+        }
+        else if (TryGetGeoIpAccessConditionDto(out var geoIpAccessConditionDtoValue))
+        {
+            hash.Add(3);
+            hash.AddValue(geoIpAccessConditionDtoValue);
+        }
+        else if (TryGetTimeAccessConditionDto(out var timeAccessConditionDtoValue))
+        {
+            hash.Add(4);
+            hash.AddValue(timeAccessConditionDtoValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(5);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class ApiV2AccessConditionsRequestConverter : JsonConverter<ApiV2AccessConditionsRequest>

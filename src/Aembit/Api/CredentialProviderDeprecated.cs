@@ -29,7 +29,7 @@ public sealed class CredentialProviderDeprecated
     /// Delete a Credential Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteCredentialProviderError"/> when the server returns an error response.</exception>
@@ -59,7 +59,7 @@ public sealed class CredentialProviderDeprecated
     /// Get a Credential Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CredentialProviderUidto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetCredentialProviderError"/> when the server returns an error response.</exception>
@@ -86,7 +86,7 @@ public sealed class CredentialProviderDeprecated
     /// Get a Credential Provider Authorization URL
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetCredentialProviderAuthorizationError"/> when the server returns an error response.</exception>
@@ -113,7 +113,7 @@ public sealed class CredentialProviderDeprecated
     /// Verify the Credential Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="GenericResponseDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetCredentialProviderVerificationError"/> when the server returns an error response.</exception>
@@ -140,7 +140,7 @@ public sealed class CredentialProviderDeprecated
     /// Get a page of Credential Providers
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CredentialProviderUidtoCredentialProviderListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetCredentialProvidersError"/> when the server returns an error response.</exception>
@@ -173,7 +173,7 @@ public sealed class CredentialProviderDeprecated
     /// Patch a Credential Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CredentialProviderUidto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchCredentialProviderError"/> when the server returns an error response.</exception>
@@ -203,7 +203,7 @@ public sealed class CredentialProviderDeprecated
     /// Create a Credential Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CredentialProviderUidto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostCredentialProviderError"/> when the server returns an error response.</exception>
@@ -233,7 +233,7 @@ public sealed class CredentialProviderDeprecated
     /// Update a Credential Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CredentialProviderUidto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutCredentialProviderError"/> when the server returns an error response.</exception>

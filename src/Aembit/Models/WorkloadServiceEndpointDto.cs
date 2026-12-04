@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 using Aembit.Core.Validation.Attributes;
 
 namespace Aembit.Models;
@@ -29,21 +31,33 @@ public record WorkloadServiceEndpointDto
     /// </summary>
     [JsonPropertyName("host")]
     [MinLength(1)]
-    public required string Host { get; init; }
+    public required string Host
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Application Protocol
     /// </summary>
     [JsonPropertyName("appProtocol")]
     [MinLength(1)]
-    public required string AppProtocol { get; init; }
+    public required string AppProtocol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Transport Protocol (e.g. TCP)
     /// </summary>
     [JsonPropertyName("transportProtocol")]
     [StringLength(3, MinimumLength = 0)]
-    public required string TransportProtocol { get; init; }
+    public required string TransportProtocol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The target port as specified by the Client Workload
@@ -78,14 +92,18 @@ public record WorkloadServiceEndpointDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("workloadServiceAuthentication")]
-    public WorkloadServiceAuthenticationDto2? WorkloadServiceAuthentication { get; init; }
+    public WorkloadServiceAuthenticationDtoWorkloadServiceEndpointDto? WorkloadServiceAuthentication { get; init; }
 
     /// <summary>
     /// TLS Verification configuration for the Agent/Proxy to Server Workload connection
     /// </summary>
     [JsonPropertyName("tlsVerification")]
     [MinLength(1)]
-    public required string TlsVerification { get; init; }
+    public required string TlsVerification
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// URL Path configuration for the Client Workload to Server Workload request
@@ -100,4 +118,48 @@ public record WorkloadServiceEndpointDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("httpHeaders")]
     public IReadOnlyList<StringStringKeyValuePair>? HttpHeaders { get; init; }
+
+    public virtual bool Equals(WorkloadServiceEndpointDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ExternalId.ValueEquals(other.ExternalId)
+            && Id.ValueEquals(other.Id)
+            && Host.ValueEquals(other.Host)
+            && AppProtocol.ValueEquals(other.AppProtocol)
+            && TransportProtocol.ValueEquals(other.TransportProtocol)
+            && RequestedPort.ValueEquals(other.RequestedPort)
+            && RequestedTls.ValueEquals(other.RequestedTls)
+            && Port.ValueEquals(other.Port)
+            && Tls.ValueEquals(other.Tls)
+            && WorkloadServiceAuthentication.ValueEquals(other.WorkloadServiceAuthentication)
+            && TlsVerification.ValueEquals(other.TlsVerification)
+            && UrlPath.ValueEquals(other.UrlPath)
+            && HttpHeaders.ValueEquals(other.HttpHeaders);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ExternalId);
+        hash.AddValue(Id);
+        hash.AddValue(Host);
+        hash.AddValue(AppProtocol);
+        hash.AddValue(TransportProtocol);
+        hash.AddValue(RequestedPort);
+        hash.AddValue(RequestedTls);
+        hash.AddValue(Port);
+        hash.AddValue(Tls);
+        hash.AddValue(WorkloadServiceAuthentication);
+        hash.AddValue(TlsVerification);
+        hash.AddValue(UrlPath);
+        hash.AddValue(HttpHeaders);
+
+        return hash.ToHashCode();
+    }
 }

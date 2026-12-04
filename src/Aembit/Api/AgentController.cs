@@ -29,7 +29,7 @@ public sealed class AgentController
     /// Delete an Agent Controller
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteAgentControllerError"/> when the server returns an error response.</exception>
@@ -56,7 +56,7 @@ public sealed class AgentController
     /// Get an Agent Controller
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="AgentControllerDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAgentControllerError"/> when the server returns an error response.</exception>
@@ -83,7 +83,7 @@ public sealed class AgentController
     /// Get a page of Agent Controllers
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="AgentControllerListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAgentControllersError"/> when the server returns an error response.</exception>
@@ -117,7 +117,7 @@ public sealed class AgentController
     /// Patch an Agent Controller
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="AgentControllerDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchAgentControllerError"/> when the server returns an error response.</exception>
@@ -144,7 +144,7 @@ public sealed class AgentController
     /// Create an Agent Controller
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="AgentControllerDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostAgentControllerError"/> when the server returns an error response.</exception>
@@ -171,7 +171,7 @@ public sealed class AgentController
     /// Generate a Device Code for an Agent Controller
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="AgentControllerDeviceCodeDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostAgentControllerDeviceCodeError"/> when the server returns an error response.</exception>
@@ -198,7 +198,7 @@ public sealed class AgentController
     /// Update an Agent Controller
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="AgentControllerDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutAgentControllerError"/> when the server returns an error response.</exception>

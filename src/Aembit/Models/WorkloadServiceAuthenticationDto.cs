@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
@@ -13,14 +14,22 @@ public record WorkloadServiceAuthenticationDto
     /// </summary>
     [JsonPropertyName("method")]
     [MinLength(1)]
-    public required string Method { get; init; }
+    public required string Method
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Authentication Scheme
     /// </summary>
     [JsonPropertyName("scheme")]
     [MinLength(1)]
-    public required string Scheme { get; init; }
+    public required string Scheme
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Authentication Configuration

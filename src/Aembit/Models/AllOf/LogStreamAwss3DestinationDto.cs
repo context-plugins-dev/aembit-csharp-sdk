@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(LogStreamAwss3DestinationDtoConverter))]
 public record LogStreamAwss3DestinationDto
 {
-    public required LogStreamDto LogStreamDto { get; init; }
+    public required LogStreamDto LogStreamDto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required LogStreamAwss3DestinationDtoProperties LogStreamAwss3DestinationDtoProperties { get; init; }
+    public required LogStreamAwss3DestinationDtoProperties LogStreamAwss3DestinationDtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out LogStreamDto logStreamDto,
         out LogStreamAwss3DestinationDtoProperties logStreamAwss3DestinationDtoProperties)
@@ -53,10 +61,10 @@ file class LogStreamAwss3DestinationDtoConverter : JsonConverter<LogStreamAwss3D
     {
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
-        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.LogStreamDto, options), written);
         writer.WriteUnwritten(
             JsonSerializer.SerializeToElement(value.LogStreamAwss3DestinationDtoProperties, options),
             written);
+        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.LogStreamDto, options), written);
         writer.WriteEndObject();
     }
 }

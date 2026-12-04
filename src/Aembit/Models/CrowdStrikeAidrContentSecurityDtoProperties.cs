@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using Aembit.Core.Validation.Attributes;
@@ -21,7 +22,11 @@ public record CrowdStrikeAidrContentSecurityDtoProperties
     /// </summary>
     [JsonPropertyName("baseUrl")]
     [MinLength(1)]
-    public required string BaseUrl { get; init; }
+    public required string BaseUrl
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Indicates whether requests should be allowed (fail-open) or blocked (fail-closed) if the CrowdStrike Falcon AIDR service is unreachable or encounters an error.

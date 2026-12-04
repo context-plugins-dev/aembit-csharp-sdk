@@ -29,7 +29,7 @@ public sealed class AccessPolicyV2
     /// Delete an Access Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteAccessPolicyV2Error"/> when the server returns an error response.</exception>
@@ -56,7 +56,7 @@ public sealed class AccessPolicyV2
     /// Get a page of Access Policies
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="GetPolicyDtoListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAccessPoliciesV2Error"/> when the server returns an error response.</exception>
@@ -90,7 +90,7 @@ public sealed class AccessPolicyV2
     /// Get the identified Access Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="GetPolicyDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAccessPolicyByWorkloadsV2Error"/> when the server returns an error response.</exception>
@@ -120,7 +120,7 @@ public sealed class AccessPolicyV2
     /// Gets a credential mappings of Access Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PolicyNoteDtoListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAccessPolicyCredentialMappingsV2Error"/> when the server returns an error response.</exception>
@@ -147,7 +147,7 @@ public sealed class AccessPolicyV2
     /// Gets notes for an Access Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PolicyNoteDtoListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAccessPolicyNotesV2Error"/> when the server returns an error response.</exception>
@@ -174,7 +174,7 @@ public sealed class AccessPolicyV2
     /// Get the identified Access Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="GetPolicyDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAccessPolicyV2Error"/> when the server returns an error response.</exception>
@@ -201,7 +201,7 @@ public sealed class AccessPolicyV2
     /// Patch an Access Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CreatePolicyDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchAccessPolicyV2Error"/> when the server returns an error response.</exception>
@@ -228,7 +228,7 @@ public sealed class AccessPolicyV2
     /// Add a note to an Access Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostAccessPolicyNoteV2Error"/> when the server returns an error response.</exception>
@@ -255,7 +255,7 @@ public sealed class AccessPolicyV2
     /// Create an Access Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CreatePolicyDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostAccessPolicyV2Error"/> when the server returns an error response.</exception>
@@ -282,7 +282,7 @@ public sealed class AccessPolicyV2
     /// Update an Access Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CreatePolicyDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutAccessPolicyV2Error"/> when the server returns an error response.</exception>

@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using Aembit.Models.Enums;
@@ -18,18 +19,34 @@ public record OidcIdentityProviderDtoProperties
 
     [JsonPropertyName("oidcBaseURL")]
     [MinLength(1)]
-    public required string OidcBaseUrl { get; init; }
+    public required string OidcBaseUrl
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("clientId")]
     [MinLength(1)]
-    public required string ClientId { get; init; }
+    public required string ClientId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("scopes")]
     [MinLength(1)]
-    public required string Scopes { get; init; }
+    public required string Scopes
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("authType")]
-    public required OidcClientAuthType AuthType { get; init; }
+    public required OidcClientAuthType AuthType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("clientSecret")]

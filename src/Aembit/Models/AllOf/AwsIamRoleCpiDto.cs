@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(AwsIamRoleCpiDtoConverter))]
 public record AwsIamRoleCpiDto
 {
-    public required CredentialProviderIntegrationDto CredentialProviderIntegrationDto { get; init; }
+    public required CredentialProviderIntegrationDto CredentialProviderIntegrationDto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required AwsIamRoleCpiDtoProperties AwsIamRoleCpiDtoProperties { get; init; }
+    public required AwsIamRoleCpiDtoProperties AwsIamRoleCpiDtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out CredentialProviderIntegrationDto credentialProviderIntegrationDto,
         out AwsIamRoleCpiDtoProperties awsIamRoleCpiDtoProperties)
@@ -51,10 +59,10 @@ file class AwsIamRoleCpiDtoConverter : JsonConverter<AwsIamRoleCpiDto>
     {
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
+        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.AwsIamRoleCpiDtoProperties, options), written);
         writer.WriteUnwritten(
             JsonSerializer.SerializeToElement(value.CredentialProviderIntegrationDto, options),
             written);
-        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.AwsIamRoleCpiDtoProperties, options), written);
         writer.WriteEndObject();
     }
 }

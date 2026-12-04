@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 using Aembit.Models.AnyOf;
 
 namespace Aembit.Models;
@@ -20,7 +21,11 @@ public record PolicyExternalDto
     /// </summary>
     [JsonPropertyName("name")]
     [StringLength(128, MinimumLength = 1)]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Description of the Entity
@@ -66,7 +71,7 @@ public record PolicyExternalDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("clientWorkload")]
-    public ClientWorkloadExternalDto2? ClientWorkload { get; init; }
+    public ClientWorkloadExternalDtoPolicyExternalDto? ClientWorkload { get; init; }
 
     /// <summary>
     /// Details of the Trust Providers associated with this Access Policy
@@ -94,14 +99,14 @@ public record PolicyExternalDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("credentialProvider")]
-    public CredentialProviderDto1? CredentialProvider { get; init; }
+    public CredentialProviderDtoPolicyExternalDto? CredentialProvider { get; init; }
 
     /// <summary>
     /// Details of the Server Workload associated with this Access Policy
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("serverWorkload")]
-    public ServerWorkloadExternalDto1? ServerWorkload { get; init; }
+    public ServerWorkloadExternalDtoPolicyExternalDto? ServerWorkload { get; init; }
 
     /// <summary>
     /// Policy Notes for this Access Policy
@@ -109,4 +114,56 @@ public record PolicyExternalDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("policyNotes")]
     public IReadOnlyList<PolicyNoteDto>? PolicyNotes { get; init; }
+
+    public virtual bool Equals(PolicyExternalDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ExternalId.ValueEquals(other.ExternalId)
+            && Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && IsActive.ValueEquals(other.IsActive)
+            && Tags.ValueEquals(other.Tags)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && ModifiedAt.ValueEquals(other.ModifiedAt)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && ModifiedBy.ValueEquals(other.ModifiedBy)
+            && ResourceSet.ValueEquals(other.ResourceSet)
+            && ClientWorkload.ValueEquals(other.ClientWorkload)
+            && TrustProviders.ValueEquals(other.TrustProviders)
+            && AccessConditions.ValueEquals(other.AccessConditions)
+            && ContentSecurity.ValueEquals(other.ContentSecurity)
+            && CredentialProvider.ValueEquals(other.CredentialProvider)
+            && ServerWorkload.ValueEquals(other.ServerWorkload)
+            && PolicyNotes.ValueEquals(other.PolicyNotes);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ExternalId);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(IsActive);
+        hash.AddValue(Tags);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(ModifiedAt);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(ModifiedBy);
+        hash.AddValue(ResourceSet);
+        hash.AddValue(ClientWorkload);
+        hash.AddValue(TrustProviders);
+        hash.AddValue(AccessConditions);
+        hash.AddValue(ContentSecurity);
+        hash.AddValue(CredentialProvider);
+        hash.AddValue(ServerWorkload);
+        hash.AddValue(PolicyNotes);
+
+        return hash.ToHashCode();
+    }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
@@ -13,12 +14,20 @@ public record TagDto
     /// </summary>
     [JsonPropertyName("key")]
     [MinLength(1)]
-    public required string Key { get; init; }
+    public required string Key
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Tag Key Value
     /// </summary>
     [JsonPropertyName("value")]
     [MinLength(1)]
-    public required string Value { get; init; }
+    public required string Value
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 }

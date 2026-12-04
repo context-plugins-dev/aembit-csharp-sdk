@@ -30,7 +30,7 @@ public sealed class AccessConditionV2
     /// Delete a single Access Condition
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteAccessCondition2Error"/> when the server returns an error response.</exception>
@@ -60,7 +60,7 @@ public sealed class AccessConditionV2
     /// Get the identified Access Condition
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV2AccessConditionsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAccessCondition2Error"/> when the server returns an error response.</exception>
@@ -87,7 +87,7 @@ public sealed class AccessConditionV2
     /// Get a page of Access Conditions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="AccessConditionV2DtoAccessConditionListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAccessConditions2Error"/> when the server returns an error response.</exception>
@@ -120,7 +120,7 @@ public sealed class AccessConditionV2
     /// Patch a single Access Condition
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV2AccessConditionsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchAccessCondition2Error"/> when the server returns an error response.</exception>
@@ -150,7 +150,7 @@ public sealed class AccessConditionV2
     /// Create an Access Condition
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV2AccessConditionsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostAccessCondition2Error"/> when the server returns an error response.</exception>
@@ -180,7 +180,7 @@ public sealed class AccessConditionV2
     /// Update a single Access Condition
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV2AccessConditionsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutAccessCondition2Error"/> when the server returns an error response.</exception>

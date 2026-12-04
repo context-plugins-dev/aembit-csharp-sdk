@@ -11,7 +11,11 @@ public record CpTypeAembitAccessTokenV2DtoProperties
     /// </summary>
     [JsonPropertyName("audience")]
     [MinLength(1)]
-    public required string Audience { get; init; }
+    public required string Audience
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Aembit Role Id

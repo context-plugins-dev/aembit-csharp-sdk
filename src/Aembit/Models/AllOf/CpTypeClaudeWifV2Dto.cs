@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(CpTypeClaudeWifV2DtoConverter))]
 public record CpTypeClaudeWifV2Dto
 {
-    public required CredentialProviderV2Dto CredentialProviderV2Dto { get; init; }
+    public required CredentialProviderV2Dto CredentialProviderV2Dto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required CpTypeClaudeWifV2DtoProperties CpTypeClaudeWifV2DtoProperties { get; init; }
+    public required CpTypeClaudeWifV2DtoProperties CpTypeClaudeWifV2DtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out CredentialProviderV2Dto credentialProviderV2Dto,
         out CpTypeClaudeWifV2DtoProperties cpTypeClaudeWifV2DtoProperties)
@@ -53,10 +61,10 @@ file class CpTypeClaudeWifV2DtoConverter : JsonConverter<CpTypeClaudeWifV2Dto>
     {
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
-        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.CredentialProviderV2Dto, options), written);
         writer.WriteUnwritten(
             JsonSerializer.SerializeToElement(value.CpTypeClaudeWifV2DtoProperties, options),
             written);
+        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.CredentialProviderV2Dto, options), written);
         writer.WriteEndObject();
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using Aembit.Core.Validation.Attributes;
@@ -15,7 +16,11 @@ public record AwsIamRoleCpiDtoProperties
     [JsonPropertyName("roleArn")]
     [MinLength(1)]
     [RegularExpression("^arn:aws:iam::\\d{12}:role/[\\w+=,.@/-]+$")]
-    public required string RoleArn { get; init; }
+    public required string RoleArn
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Lifetime of the access credentials in seconds, default is 3600 seconds (1 hour)

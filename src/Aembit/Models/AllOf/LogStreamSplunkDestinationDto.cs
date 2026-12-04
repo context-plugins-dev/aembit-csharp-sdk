@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(LogStreamSplunkDestinationDtoConverter))]
 public record LogStreamSplunkDestinationDto
 {
-    public required LogStreamDto LogStreamDto { get; init; }
+    public required LogStreamDto LogStreamDto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required LogStreamSplunkDestinationDtoProperties LogStreamSplunkDestinationDtoProperties { get; init; }
+    public required LogStreamSplunkDestinationDtoProperties LogStreamSplunkDestinationDtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out LogStreamDto logStreamDto,
         out LogStreamSplunkDestinationDtoProperties logStreamSplunkDestinationDtoProperties)
@@ -55,10 +63,10 @@ file class LogStreamSplunkDestinationDtoConverter : JsonConverter<LogStreamSplun
     {
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
-        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.LogStreamDto, options), written);
         writer.WriteUnwritten(
             JsonSerializer.SerializeToElement(value.LogStreamSplunkDestinationDtoProperties, options),
             written);
+        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.LogStreamDto, options), written);
         writer.WriteEndObject();
     }
 }

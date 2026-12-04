@@ -5,7 +5,7 @@ using Aembit.Core.Enum;
 namespace Aembit.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<TransportProtocol>))]
-public sealed record TransportProtocol : OpenStringEnum<TransportProtocol>
+public sealed class TransportProtocol : OpenStringEnum<TransportProtocol>
 {
     private TransportProtocol(string value) : base(value)
     {

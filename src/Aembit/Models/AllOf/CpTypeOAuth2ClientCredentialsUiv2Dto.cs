@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(CpTypeOAuth2ClientCredentialsUiv2DtoConverter))]
 public record CpTypeOAuth2ClientCredentialsUiv2Dto
 {
-    public required CredentialProviderV2Dto CredentialProviderV2Dto { get; init; }
+    public required CredentialProviderV2Dto CredentialProviderV2Dto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required CpTypeOAuth2ClientCredentialsUiv2DtoProperties CpTypeOAuth2ClientCredentialsUiv2DtoProperties { get; init; }
+    public required CpTypeOAuth2ClientCredentialsUiv2DtoProperties CpTypeOAuth2ClientCredentialsUiv2DtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out CredentialProviderV2Dto credentialProviderV2Dto,
         out CpTypeOAuth2ClientCredentialsUiv2DtoProperties cpTypeOAuth2ClientCredentialsUiv2DtoProperties)
@@ -56,10 +64,10 @@ file class CpTypeOAuth2ClientCredentialsUiv2DtoConverter : JsonConverter<CpTypeO
     {
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
-        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.CredentialProviderV2Dto, options), written);
         writer.WriteUnwritten(
             JsonSerializer.SerializeToElement(value.CpTypeOAuth2ClientCredentialsUiv2DtoProperties, options),
             written);
+        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.CredentialProviderV2Dto, options), written);
         writer.WriteEndObject();
     }
 }

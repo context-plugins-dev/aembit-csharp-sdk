@@ -14,7 +14,11 @@ public record PolicyNoteDto
     /// </summary>
     [JsonPropertyName("note")]
     [StringLength(1024, MinimumLength = 1)]
-    public required string Note { get; init; }
+    public required string Note
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Timestamp the Note was created

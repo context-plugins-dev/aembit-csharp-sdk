@@ -19,5 +19,5 @@ public record AuditClientDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("userAgent")]
-    public UserAgentDto2? UserAgent { get; init; }
+    public UserAgentDtoAuditClientDto? UserAgent { get; init; }
 }

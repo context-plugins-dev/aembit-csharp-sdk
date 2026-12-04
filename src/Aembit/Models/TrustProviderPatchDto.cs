@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 
 namespace Aembit.Models;
 
@@ -108,4 +110,50 @@ public record TrustProviderPatchDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("metadataXml")]
     public string? MetadataXml { get; init; }
+
+    public virtual bool Equals(TrustProviderPatchDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && IsActive.ValueEquals(other.IsActive)
+            && Tags.ValueEquals(other.Tags)
+            && Provider.ValueEquals(other.Provider)
+            && MatchRules.ValueEquals(other.MatchRules)
+            && OidcUrl.ValueEquals(other.OidcUrl)
+            && PemType.ValueEquals(other.PemType)
+            && Certificate.ValueEquals(other.Certificate)
+            && Jwks.ValueEquals(other.Jwks)
+            && SymmetricKey.ValueEquals(other.SymmetricKey)
+            && PublicKeyValidation.ValueEquals(other.PublicKeyValidation)
+            && MetadataUrl.ValueEquals(other.MetadataUrl)
+            && MetadataXml.ValueEquals(other.MetadataXml);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(IsActive);
+        hash.AddValue(Tags);
+        hash.AddValue(Provider);
+        hash.AddValue(MatchRules);
+        hash.AddValue(OidcUrl);
+        hash.AddValue(PemType);
+        hash.AddValue(Certificate);
+        hash.AddValue(Jwks);
+        hash.AddValue(SymmetricKey);
+        hash.AddValue(PublicKeyValidation);
+        hash.AddValue(MetadataUrl);
+        hash.AddValue(MetadataXml);
+
+        return hash.ToHashCode();
+    }
 }

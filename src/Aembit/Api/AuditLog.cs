@@ -29,7 +29,7 @@ public sealed class AuditLog
     /// Get an Audit Log event
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="AuditLogDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAuditLogError"/> when the server returns an error response.</exception>
@@ -56,7 +56,7 @@ public sealed class AuditLog
     /// Get a page of Audit Log events
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="AuditLogListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAuditLogsError"/> when the server returns an error response.</exception>

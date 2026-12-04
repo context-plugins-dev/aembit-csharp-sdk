@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 
 namespace Aembit.Models;
 
@@ -50,4 +51,34 @@ public record AuthorizationEventCpResultDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("reason")]
     public string? Reason { get; init; }
+
+    public virtual bool Equals(AuthorizationEventCpResultDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && Result.ValueEquals(other.Result)
+            && Matches.ValueEquals(other.Matches)
+            && Type.ValueEquals(other.Type)
+            && Reason.ValueEquals(other.Reason);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(Result);
+        hash.AddValue(Matches);
+        hash.AddValue(Type);
+        hash.AddValue(Reason);
+
+        return hash.ToHashCode();
+    }
 }

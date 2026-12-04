@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 
 namespace Aembit.Models;
 
@@ -46,4 +48,34 @@ public record HostDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("networkInterfaces")]
     public IReadOnlyList<NetworkInterfacesDto>? NetworkInterfaces { get; init; }
+
+    public virtual bool Equals(HostDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Hostname.ValueEquals(other.Hostname)
+            && DomainName.ValueEquals(other.DomainName)
+            && Process.ValueEquals(other.Process)
+            && Sensors.ValueEquals(other.Sensors)
+            && SystemSerialNumber.ValueEquals(other.SystemSerialNumber)
+            && NetworkInterfaces.ValueEquals(other.NetworkInterfaces);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Hostname);
+        hash.AddValue(DomainName);
+        hash.AddValue(Process);
+        hash.AddValue(Sensors);
+        hash.AddValue(SystemSerialNumber);
+        hash.AddValue(NetworkInterfaces);
+
+        return hash.ToHashCode();
+    }
 }

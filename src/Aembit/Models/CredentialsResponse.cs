@@ -14,7 +14,7 @@ public record CredentialsResponse
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("credentialType")]
-    public CredentialProviderTypes3? CredentialType { get; init; }
+    public CredentialProviderTypesCredentialsResponse? CredentialType { get; init; }
 
     /// <summary>
     /// Token expiration time in ISO 8601 format, null for non-expiring credentials
@@ -28,5 +28,5 @@ public record CredentialsResponse
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("data")]
-    public EdgeCredentials2? Data { get; init; }
+    public EdgeCredentialsCredentialsResponse? Data { get; init; }
 }

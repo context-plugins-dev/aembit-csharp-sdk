@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(LogStreamGcsBucketDestinationDtoConverter))]
 public record LogStreamGcsBucketDestinationDto
 {
-    public required LogStreamDto LogStreamDto { get; init; }
+    public required LogStreamDto LogStreamDto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required LogStreamGcsBucketDestinationDtoProperties LogStreamGcsBucketDestinationDtoProperties { get; init; }
+    public required LogStreamGcsBucketDestinationDtoProperties LogStreamGcsBucketDestinationDtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out LogStreamDto logStreamDto,
         out LogStreamGcsBucketDestinationDtoProperties logStreamGcsBucketDestinationDtoProperties)
@@ -55,10 +63,10 @@ file class LogStreamGcsBucketDestinationDtoConverter : JsonConverter<LogStreamGc
     {
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
-        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.LogStreamDto, options), written);
         writer.WriteUnwritten(
             JsonSerializer.SerializeToElement(value.LogStreamGcsBucketDestinationDtoProperties, options),
             written);
+        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.LogStreamDto, options), written);
         writer.WriteEndObject();
     }
 }

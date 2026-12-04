@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(CrowdStrikeAccessConditionDtoConverter))]
 public record CrowdStrikeAccessConditionDto
 {
-    public required AccessConditionV2Dto AccessConditionV2Dto { get; init; }
+    public required AccessConditionV2Dto AccessConditionV2Dto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required CrowdStrikeAccessConditionDtoProperties CrowdStrikeAccessConditionDtoProperties { get; init; }
+    public required CrowdStrikeAccessConditionDtoProperties CrowdStrikeAccessConditionDtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out AccessConditionV2Dto accessConditionV2Dto,
         out CrowdStrikeAccessConditionDtoProperties crowdStrikeAccessConditionDtoProperties)
@@ -56,10 +64,10 @@ file class CrowdStrikeAccessConditionDtoConverter : JsonConverter<CrowdStrikeAcc
     {
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
-        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.AccessConditionV2Dto, options), written);
         writer.WriteUnwritten(
             JsonSerializer.SerializeToElement(value.CrowdStrikeAccessConditionDtoProperties, options),
             written);
+        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.AccessConditionV2Dto, options), written);
         writer.WriteEndObject();
     }
 }

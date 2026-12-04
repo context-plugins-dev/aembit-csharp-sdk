@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(TimeAccessConditionDtoConverter))]
 public record TimeAccessConditionDto
 {
-    public required AccessConditionV2Dto AccessConditionV2Dto { get; init; }
+    public required AccessConditionV2Dto AccessConditionV2Dto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required TimeAccessConditionDtoProperties TimeAccessConditionDtoProperties { get; init; }
+    public required TimeAccessConditionDtoProperties TimeAccessConditionDtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out AccessConditionV2Dto accessConditionV2Dto,
         out TimeAccessConditionDtoProperties timeAccessConditionDtoProperties)
@@ -52,10 +60,10 @@ file class TimeAccessConditionDtoConverter : JsonConverter<TimeAccessConditionDt
     {
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
-        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.AccessConditionV2Dto, options), written);
         writer.WriteUnwritten(
             JsonSerializer.SerializeToElement(value.TimeAccessConditionDtoProperties, options),
             written);
+        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.AccessConditionV2Dto, options), written);
         writer.WriteEndObject();
     }
 }

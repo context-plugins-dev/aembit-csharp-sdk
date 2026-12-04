@@ -29,7 +29,7 @@ public sealed class StandaloneCertificateAuthority
     /// Delete a Standalone Certificate Authority
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteStandaloneCertificateAuthorityError"/> when the server returns an error response.</exception>
@@ -56,7 +56,7 @@ public sealed class StandaloneCertificateAuthority
     /// Get a page of Standalone Certificate Authorities
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="StandaloneCertificateResponseDtoListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetStandaloneCertificateAuthoritiesError"/> when the server returns an error response.</exception>
@@ -89,7 +89,7 @@ public sealed class StandaloneCertificateAuthority
     /// Get a Standalone Certificate Authority
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="StandaloneCertificateResponseDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetStandaloneCertificateAuthorityError"/> when the server returns an error response.</exception>
@@ -116,7 +116,7 @@ public sealed class StandaloneCertificateAuthority
     /// Patch a Standalone Certificate Authority
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="StandaloneCertificateResponseDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchStandaloneCertificateAuthorityError"/> when the server returns an error response.</exception>
@@ -143,7 +143,7 @@ public sealed class StandaloneCertificateAuthority
     /// Create a Standalone Certificate Authority
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="StandaloneCertificateResponseDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostStandaloneCertificateAuthorityError"/> when the server returns an error response.</exception>
@@ -170,7 +170,7 @@ public sealed class StandaloneCertificateAuthority
     /// Update a Standalone Certificate Authority
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="StandaloneCertificateResponseDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutStandaloneCertificateAuthorityError"/> when the server returns an error response.</exception>

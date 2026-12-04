@@ -5,7 +5,7 @@ using Aembit.Core.Enum;
 namespace Aembit.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<OidcClientAuthType>))]
-public sealed record OidcClientAuthType : OpenStringEnum<OidcClientAuthType>
+public sealed class OidcClientAuthType : OpenStringEnum<OidcClientAuthType>
 {
     private OidcClientAuthType(string value) : base(value)
     {

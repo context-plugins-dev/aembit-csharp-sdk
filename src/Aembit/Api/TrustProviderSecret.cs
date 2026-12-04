@@ -29,7 +29,7 @@ public sealed class TrustProviderSecret
     /// Delete a Trust Provider Secret
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteTrustProviderSecretError"/> when the server returns an error response.</exception>
@@ -59,7 +59,7 @@ public sealed class TrustProviderSecret
     /// Get a Trust Provider Secret
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="TrustProviderDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetTrustProviderSecretError"/> when the server returns an error response.</exception>
@@ -86,7 +86,7 @@ public sealed class TrustProviderSecret
     /// Get a page of Trust Provider Secrets
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="TrustProviderSecretDtoListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetTrustProvidersSecretsError"/> when the server returns an error response.</exception>
@@ -118,7 +118,7 @@ public sealed class TrustProviderSecret
     /// Create a Trust Provider Secret
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="TrustProviderSecretDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostTrustProviderSecretError"/> when the server returns an error response.</exception>

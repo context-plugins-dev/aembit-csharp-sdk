@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 
 namespace Aembit.Models;
 
@@ -11,7 +13,11 @@ public record CpTypeOAuth2AuthorizationCodeUiv2DtoProperties
     /// </summary>
     [JsonPropertyName("clientID")]
     [MinLength(1)]
-    public required string ClientId { get; init; }
+    public required string ClientId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// OAuth Client Secret
@@ -39,21 +45,33 @@ public record CpTypeOAuth2AuthorizationCodeUiv2DtoProperties
     /// </summary>
     [JsonPropertyName("oAuthUrl")]
     [MinLength(1)]
-    public required string OAuthUrl { get; init; }
+    public required string OAuthUrl
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// OAuth Authorization URL for handling authorization requests
     /// </summary>
     [JsonPropertyName("authorizationUrl")]
     [MinLength(1)]
-    public required string AuthorizationUrl { get; init; }
+    public required string AuthorizationUrl
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// OAuth Token URL for handling token requests
     /// </summary>
     [JsonPropertyName("tokenUrl")]
     [MinLength(1)]
-    public required string TokenUrl { get; init; }
+    public required string TokenUrl
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Introspection Url of the OAuth 2.0 introspection endpoint, used to validate and obtain metadata about access tokens
@@ -96,4 +114,48 @@ public record CpTypeOAuth2AuthorizationCodeUiv2DtoProperties
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("state")]
     public string? State { get; init; }
+
+    public virtual bool Equals(CpTypeOAuth2AuthorizationCodeUiv2DtoProperties? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ClientId.ValueEquals(other.ClientId)
+            && ClientSecret.ValueEquals(other.ClientSecret)
+            && Scope.ValueEquals(other.Scope)
+            && CustomParameters.ValueEquals(other.CustomParameters)
+            && OAuthUrl.ValueEquals(other.OAuthUrl)
+            && AuthorizationUrl.ValueEquals(other.AuthorizationUrl)
+            && TokenUrl.ValueEquals(other.TokenUrl)
+            && IntrospectionUrl.ValueEquals(other.IntrospectionUrl)
+            && IsPkceRequired.ValueEquals(other.IsPkceRequired)
+            && CallBackUrl.ValueEquals(other.CallBackUrl)
+            && FinalCallbackUrl.ValueEquals(other.FinalCallbackUrl)
+            && UserAuthorizationUrl.ValueEquals(other.UserAuthorizationUrl)
+            && State.ValueEquals(other.State);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ClientId);
+        hash.AddValue(ClientSecret);
+        hash.AddValue(Scope);
+        hash.AddValue(CustomParameters);
+        hash.AddValue(OAuthUrl);
+        hash.AddValue(AuthorizationUrl);
+        hash.AddValue(TokenUrl);
+        hash.AddValue(IntrospectionUrl);
+        hash.AddValue(IsPkceRequired);
+        hash.AddValue(CallBackUrl);
+        hash.AddValue(FinalCallbackUrl);
+        hash.AddValue(UserAuthorizationUrl);
+        hash.AddValue(State);
+
+        return hash.ToHashCode();
+    }
 }

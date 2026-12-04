@@ -29,7 +29,7 @@ public sealed class Role
     /// Delete a Role
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteRoleError"/> when the server returns an error response.</exception>
@@ -56,7 +56,7 @@ public sealed class Role
     /// Get a Role
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RoleDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRoleError"/> when the server returns an error response.</exception>
@@ -83,7 +83,7 @@ public sealed class Role
     /// Get a page of Roles
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RoleListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRolesError"/> when the server returns an error response.</exception>
@@ -116,7 +116,7 @@ public sealed class Role
     /// Patch a Role
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchRoleError"/> when the server returns an error response.</exception>
@@ -143,7 +143,7 @@ public sealed class Role
     /// Create a new Role
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RoleDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostRoleError"/> when the server returns an error response.</exception>
@@ -170,7 +170,7 @@ public sealed class Role
     /// Update a Role
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RoleDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutRoleError"/> when the server returns an error response.</exception>

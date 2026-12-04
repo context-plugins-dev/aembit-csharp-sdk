@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
@@ -19,11 +20,19 @@ public record AuthRequest
     /// </summary>
     [JsonPropertyName("clientId")]
     [MinLength(1)]
-    public required string ClientId { get; init; }
+    public required string ClientId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Client Workload identifiers for authentication
     /// </summary>
     [JsonPropertyName("client")]
-    public required ClientWorkloadDetails1 Client { get; init; }
+    public required ClientWorkloadDetailsAuthRequest Client
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 }

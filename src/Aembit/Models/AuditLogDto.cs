@@ -34,7 +34,7 @@ public record AuditLogDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("actor")]
-    public AuditActorDto2? Actor { get; init; }
+    public AuditActorDtoAuditLogDto? Actor { get; init; }
 
     /// <summary>
     /// Activity of an Aembit Audit Log
@@ -55,21 +55,21 @@ public record AuditLogDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("client")]
-    public AuditClientDto1? Client { get; init; }
+    public AuditClientDtoAuditLogDto? Client { get; init; }
 
     /// <summary>
     /// Outcome DTO of an Aembit Audit Log
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("outcome")]
-    public AuditOutcomeDto2? Outcome { get; init; }
+    public AuditOutcomeDtoAuditLogDto? Outcome { get; init; }
 
     /// <summary>
     /// Attestation Result DTO for an AgentController of an Aembit Audit Log
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("trustProvider")]
-    public EventResultDto2? TrustProvider { get; init; }
+    public EventResultDtoAuditLogDto? TrustProvider { get; init; }
 
     /// <summary>
     /// Severity of an Aembit Audit Log

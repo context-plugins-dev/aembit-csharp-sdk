@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 
 namespace Aembit.Models;
 
@@ -36,4 +37,30 @@ public record AuthorizationEventEntityResultDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("matches")]
     public IReadOnlyList<string>? Matches { get; init; }
+
+    public virtual bool Equals(AuthorizationEventEntityResultDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && Result.ValueEquals(other.Result)
+            && Matches.ValueEquals(other.Matches);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(Result);
+        hash.AddValue(Matches);
+
+        return hash.ToHashCode();
+    }
 }

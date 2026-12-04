@@ -5,7 +5,7 @@ using Aembit.Core.Enum;
 namespace Aembit.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<LogStreamDestinationType>))]
-public sealed record LogStreamDestinationType : OpenStringEnum<LogStreamDestinationType>
+public sealed class LogStreamDestinationType : OpenStringEnum<LogStreamDestinationType>
 {
     private LogStreamDestinationType(string value) : base(value)
     {

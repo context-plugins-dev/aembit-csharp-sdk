@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
@@ -11,7 +12,11 @@ public record CpTypeOpenAiWifV2DtoProperties
     [JsonPropertyName("identityProviderId")]
     [MinLength(1)]
     [RegularExpression("^idp_.+$")]
-    public required string IdentityProviderId { get; init; }
+    public required string IdentityProviderId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Service Account ID
@@ -19,7 +24,11 @@ public record CpTypeOpenAiWifV2DtoProperties
     [JsonPropertyName("serviceAccountId")]
     [MinLength(1)]
     [RegularExpression("^user-.+$")]
-    public required string ServiceAccountId { get; init; }
+    public required string ServiceAccountId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Audience

@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 
 namespace Aembit.Models;
 
@@ -11,7 +13,11 @@ public record CpTypeOAuth2ClientCredentialsUiv2DtoProperties
     /// </summary>
     [JsonPropertyName("clientID")]
     [MinLength(1)]
-    public required string ClientId { get; init; }
+    public required string ClientId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// OAuth Client Secret
@@ -39,7 +45,11 @@ public record CpTypeOAuth2ClientCredentialsUiv2DtoProperties
     /// </summary>
     [JsonPropertyName("url")]
     [MinLength(1)]
-    public required string Url { get; init; }
+    public required string Url
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Defines how credential would be transmitted. Accepted value: 'postBody', 'authHeader'
@@ -47,4 +57,34 @@ public record CpTypeOAuth2ClientCredentialsUiv2DtoProperties
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("credentialStyle")]
     public string? CredentialStyle { get; init; }
+
+    public virtual bool Equals(CpTypeOAuth2ClientCredentialsUiv2DtoProperties? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ClientId.ValueEquals(other.ClientId)
+            && ClientSecret.ValueEquals(other.ClientSecret)
+            && Scope.ValueEquals(other.Scope)
+            && CustomParameters.ValueEquals(other.CustomParameters)
+            && Url.ValueEquals(other.Url)
+            && CredentialStyle.ValueEquals(other.CredentialStyle);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ClientId);
+        hash.AddValue(ClientSecret);
+        hash.AddValue(Scope);
+        hash.AddValue(CustomParameters);
+        hash.AddValue(Url);
+        hash.AddValue(CredentialStyle);
+
+        return hash.ToHashCode();
+    }
 }

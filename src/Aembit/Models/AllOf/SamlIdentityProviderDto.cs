@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(SamlIdentityProviderDtoConverter))]
 public record SamlIdentityProviderDto
 {
-    public required SsoIdentityProviderDto SsoIdentityProviderDto { get; init; }
+    public required SsoIdentityProviderDto SsoIdentityProviderDto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required SamlIdentityProviderDtoProperties SamlIdentityProviderDtoProperties { get; init; }
+    public required SamlIdentityProviderDtoProperties SamlIdentityProviderDtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out SsoIdentityProviderDto ssoIdentityProviderDto,
         out SamlIdentityProviderDtoProperties samlIdentityProviderDtoProperties)
@@ -53,10 +61,10 @@ file class SamlIdentityProviderDtoConverter : JsonConverter<SamlIdentityProvider
     {
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
-        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.SsoIdentityProviderDto, options), written);
         writer.WriteUnwritten(
             JsonSerializer.SerializeToElement(value.SamlIdentityProviderDtoProperties, options),
             written);
+        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.SsoIdentityProviderDto, options), written);
         writer.WriteEndObject();
     }
 }

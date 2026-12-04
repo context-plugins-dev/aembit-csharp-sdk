@@ -29,7 +29,7 @@ public sealed class ResourceSet
     /// Delete a Resource Set
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteResourceSetIntegrationError"/> when the server returns an error response.</exception>
@@ -56,7 +56,7 @@ public sealed class ResourceSet
     /// Get a Resource Set
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ResourceSetDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetResourceSetError"/> when the server returns an error response.</exception>
@@ -83,7 +83,7 @@ public sealed class ResourceSet
     /// Get a page of Resource Sets
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ResourceSetDtoListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetResourceSetsError"/> when the server returns an error response.</exception>
@@ -116,7 +116,7 @@ public sealed class ResourceSet
     /// Patch a Resource Set
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ResourceSetDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchResourceSetError"/> when the server returns an error response.</exception>
@@ -143,7 +143,7 @@ public sealed class ResourceSet
     /// Create a Resource Set
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ResourceSetDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostResourceSetError"/> when the server returns an error response.</exception>
@@ -170,7 +170,7 @@ public sealed class ResourceSet
     /// Update a Resource Set
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ResourceSetDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutResourceSetError"/> when the server returns an error response.</exception>

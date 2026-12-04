@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(CrowdStrikeAidrContentSecurityDtoConverter))]
 public record CrowdStrikeAidrContentSecurityDto
 {
-    public required ContentSecurityDto ContentSecurityDto { get; init; }
+    public required ContentSecurityDto ContentSecurityDto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required CrowdStrikeAidrContentSecurityDtoProperties CrowdStrikeAidrContentSecurityDtoProperties { get; init; }
+    public required CrowdStrikeAidrContentSecurityDtoProperties CrowdStrikeAidrContentSecurityDtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out ContentSecurityDto contentSecurityDto,
         out CrowdStrikeAidrContentSecurityDtoProperties crowdStrikeAidrContentSecurityDtoProperties)
@@ -56,10 +64,10 @@ file class CrowdStrikeAidrContentSecurityDtoConverter : JsonConverter<CrowdStrik
     {
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
-        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.ContentSecurityDto, options), written);
         writer.WriteUnwritten(
             JsonSerializer.SerializeToElement(value.CrowdStrikeAidrContentSecurityDtoProperties, options),
             written);
+        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.ContentSecurityDto, options), written);
         writer.WriteEndObject();
     }
 }

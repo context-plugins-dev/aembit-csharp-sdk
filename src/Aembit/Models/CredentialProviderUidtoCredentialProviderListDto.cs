@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 
 namespace Aembit.Models;
 
@@ -49,4 +51,34 @@ public record CredentialProviderUidtoCredentialProviderListDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("credentialProviders")]
     public IReadOnlyList<CredentialProviderUidto>? CredentialProviders { get; init; }
+
+    public virtual bool Equals(CredentialProviderUidtoCredentialProviderListDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Page.ValueEquals(other.Page)
+            && PerPage.ValueEquals(other.PerPage)
+            && Order.ValueEquals(other.Order)
+            && StatusCode.ValueEquals(other.StatusCode)
+            && RecordsTotal.ValueEquals(other.RecordsTotal)
+            && CredentialProviders.ValueEquals(other.CredentialProviders);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Page);
+        hash.AddValue(PerPage);
+        hash.AddValue(Order);
+        hash.AddValue(StatusCode);
+        hash.AddValue(RecordsTotal);
+        hash.AddValue(CredentialProviders);
+
+        return hash.ToHashCode();
+    }
 }

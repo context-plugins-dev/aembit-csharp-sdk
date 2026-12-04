@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(CpGitLabManagedAccountDtoConverter))]
 public record CpGitLabManagedAccountDto
 {
-    public required CredentialProviderV2Dto CredentialProviderV2Dto { get; init; }
+    public required CredentialProviderV2Dto CredentialProviderV2Dto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required CpGitLabManagedAccountDtoProperties CpGitLabManagedAccountDtoProperties { get; init; }
+    public required CpGitLabManagedAccountDtoProperties CpGitLabManagedAccountDtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out CredentialProviderV2Dto credentialProviderV2Dto,
         out CpGitLabManagedAccountDtoProperties cpGitLabManagedAccountDtoProperties)
@@ -53,10 +61,10 @@ file class CpGitLabManagedAccountDtoConverter : JsonConverter<CpGitLabManagedAcc
     {
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
-        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.CredentialProviderV2Dto, options), written);
         writer.WriteUnwritten(
             JsonSerializer.SerializeToElement(value.CpGitLabManagedAccountDtoProperties, options),
             written);
+        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.CredentialProviderV2Dto, options), written);
         writer.WriteEndObject();
     }
 }

@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(GitLabCredentialProviderIntegrationDtoConverter))]
 public record GitLabCredentialProviderIntegrationDto
 {
-    public required CredentialProviderIntegrationDto CredentialProviderIntegrationDto { get; init; }
+    public required CredentialProviderIntegrationDto CredentialProviderIntegrationDto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required GitLabCredentialProviderIntegrationDtoProperties GitLabCredentialProviderIntegrationDtoProperties { get; init; }
+    public required GitLabCredentialProviderIntegrationDtoProperties GitLabCredentialProviderIntegrationDtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out CredentialProviderIntegrationDto credentialProviderIntegrationDto,
         out GitLabCredentialProviderIntegrationDtoProperties gitLabCredentialProviderIntegrationDtoProperties)
@@ -57,10 +65,10 @@ file class GitLabCredentialProviderIntegrationDtoConverter : JsonConverter<GitLa
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
         writer.WriteUnwritten(
-            JsonSerializer.SerializeToElement(value.CredentialProviderIntegrationDto, options),
+            JsonSerializer.SerializeToElement(value.GitLabCredentialProviderIntegrationDtoProperties, options),
             written);
         writer.WriteUnwritten(
-            JsonSerializer.SerializeToElement(value.GitLabCredentialProviderIntegrationDtoProperties, options),
+            JsonSerializer.SerializeToElement(value.CredentialProviderIntegrationDto, options),
             written);
         writer.WriteEndObject();
     }

@@ -29,7 +29,7 @@ public sealed class Routing
     /// Get a Routing
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RoutingDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRoutingError"/> when the server returns an error response.</exception>
@@ -56,7 +56,7 @@ public sealed class Routing
     /// Get a page of Routings
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RoutingDtoListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRoutingsError"/> when the server returns an error response.</exception>
@@ -89,7 +89,7 @@ public sealed class Routing
     /// Patch a Routing
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RoutingDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchRoutingError"/> when the server returns an error response.</exception>
@@ -116,7 +116,7 @@ public sealed class Routing
     /// Create a Routing
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RoutingDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostRoutingError"/> when the server returns an error response.</exception>
@@ -143,7 +143,7 @@ public sealed class Routing
     /// Update a Routing
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RoutingDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutRoutingError"/> when the server returns an error response.</exception>

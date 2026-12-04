@@ -30,7 +30,7 @@ public sealed class ContentSecurityApi
     /// Delete a Content Security
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteContentSecurityError"/> when the server returns an error response.</exception>
@@ -57,7 +57,7 @@ public sealed class ContentSecurityApi
     /// Get a Content Security
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1ContentSecurityResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetContentSecurityError"/> when the server returns an error response.</exception>
@@ -84,7 +84,7 @@ public sealed class ContentSecurityApi
     /// Get a page of Content Security
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ContentSecurityDtoListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetContentSecurityListError"/> when the server returns an error response.</exception>
@@ -117,7 +117,7 @@ public sealed class ContentSecurityApi
     /// Patch a Content Security
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1ContentSecurityResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchContentSecurityError"/> when the server returns an error response.</exception>
@@ -144,7 +144,7 @@ public sealed class ContentSecurityApi
     /// Create a Content Security
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1ContentSecurityResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostContentSecurityError"/> when the server returns an error response.</exception>
@@ -171,7 +171,7 @@ public sealed class ContentSecurityApi
     /// Update a Content Security
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1ContentSecurityResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutContentSecurityError"/> when the server returns an error response.</exception>

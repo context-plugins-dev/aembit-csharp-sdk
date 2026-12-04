@@ -5,7 +5,7 @@ using Aembit.Core.Enum;
 namespace Aembit.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<TrustProviderSecretType>))]
-public sealed record TrustProviderSecretType : OpenStringEnum<TrustProviderSecretType>
+public sealed class TrustProviderSecretType : OpenStringEnum<TrustProviderSecretType>
 {
     private TrustProviderSecretType(string value) : base(value)
     {

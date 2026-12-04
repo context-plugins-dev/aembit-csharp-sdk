@@ -9,7 +9,7 @@ namespace Aembit.Models.Enums;
 /// Note: Use 'OAuthToken' for Azure Entra ID, Microsoft, and generic OAuth2 providers.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<CredentialProviderTypes>))]
-public sealed record CredentialProviderTypes : OpenStringEnum<CredentialProviderTypes>
+public sealed class CredentialProviderTypes : OpenStringEnum<CredentialProviderTypes>
 {
     private CredentialProviderTypes(string value) : base(value)
     {

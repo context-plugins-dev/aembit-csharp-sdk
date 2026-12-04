@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 
 namespace Aembit.Models;
 
@@ -19,7 +20,11 @@ public record CreatePolicyDto
     /// </summary>
     [JsonPropertyName("name")]
     [StringLength(128, MinimumLength = 1)]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Description of the Entity
@@ -101,4 +106,54 @@ public record CreatePolicyDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("serverWorkload")]
     public Guid? ServerWorkload { get; init; }
+
+    public virtual bool Equals(CreatePolicyDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ExternalId.ValueEquals(other.ExternalId)
+            && Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && IsActive.ValueEquals(other.IsActive)
+            && Tags.ValueEquals(other.Tags)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && ModifiedAt.ValueEquals(other.ModifiedAt)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && ModifiedBy.ValueEquals(other.ModifiedBy)
+            && ResourceSet.ValueEquals(other.ResourceSet)
+            && CredentialProviders.ValueEquals(other.CredentialProviders)
+            && TrustProviders.ValueEquals(other.TrustProviders)
+            && AccessConditions.ValueEquals(other.AccessConditions)
+            && ContentSecurity.ValueEquals(other.ContentSecurity)
+            && ClientWorkload.ValueEquals(other.ClientWorkload)
+            && ServerWorkload.ValueEquals(other.ServerWorkload);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ExternalId);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(IsActive);
+        hash.AddValue(Tags);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(ModifiedAt);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(ModifiedBy);
+        hash.AddValue(ResourceSet);
+        hash.AddValue(CredentialProviders);
+        hash.AddValue(TrustProviders);
+        hash.AddValue(AccessConditions);
+        hash.AddValue(ContentSecurity);
+        hash.AddValue(ClientWorkload);
+        hash.AddValue(ServerWorkload);
+
+        return hash.ToHashCode();
+    }
 }

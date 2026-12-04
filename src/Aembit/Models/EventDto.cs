@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using Aembit.Core.Models;
 
@@ -18,5 +19,5 @@ public record EventDto
     public EventOutcomeDto? Outcome { get; init; }
 
     [JsonExtensionData]
-    public AdditionalProperties<object> AdditionalProperties { get; init; } = [];
+    public AdditionalProperties<JsonElement> AdditionalProperties { get; init; } = [];
 }

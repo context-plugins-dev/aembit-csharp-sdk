@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using Aembit.Core.Models;
 
@@ -26,5 +27,5 @@ public record EventNetworkDto
     public int? ProxyPort { get; init; }
 
     [JsonExtensionData]
-    public AdditionalProperties<object> AdditionalProperties { get; init; } = [];
+    public AdditionalProperties<JsonElement> AdditionalProperties { get; init; } = [];
 }

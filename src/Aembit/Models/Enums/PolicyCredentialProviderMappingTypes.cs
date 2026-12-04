@@ -5,7 +5,7 @@ using Aembit.Core.Enum;
 namespace Aembit.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<PolicyCredentialProviderMappingTypes>))]
-public sealed record PolicyCredentialProviderMappingTypes : OpenStringEnum<PolicyCredentialProviderMappingTypes>
+public sealed class PolicyCredentialProviderMappingTypes : OpenStringEnum<PolicyCredentialProviderMappingTypes>
 {
     private PolicyCredentialProviderMappingTypes(string value) : base(value)
     {

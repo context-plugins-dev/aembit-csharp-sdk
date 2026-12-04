@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(CrowdStrikeIntegrationDtoConverter))]
 public record CrowdStrikeIntegrationDto
 {
-    public required IntegrationV2Dto IntegrationV2Dto { get; init; }
+    public required IntegrationV2Dto IntegrationV2Dto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required CrowdStrikeIntegrationDtoProperties CrowdStrikeIntegrationDtoProperties { get; init; }
+    public required CrowdStrikeIntegrationDtoProperties CrowdStrikeIntegrationDtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out IntegrationV2Dto integrationV2Dto,
         out CrowdStrikeIntegrationDtoProperties crowdStrikeIntegrationDtoProperties)
@@ -52,10 +60,10 @@ file class CrowdStrikeIntegrationDtoConverter : JsonConverter<CrowdStrikeIntegra
     {
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
-        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.IntegrationV2Dto, options), written);
         writer.WriteUnwritten(
             JsonSerializer.SerializeToElement(value.CrowdStrikeIntegrationDtoProperties, options),
             written);
+        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.IntegrationV2Dto, options), written);
         writer.WriteEndObject();
     }
 }

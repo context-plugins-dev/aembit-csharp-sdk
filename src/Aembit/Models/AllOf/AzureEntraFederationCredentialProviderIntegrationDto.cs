@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(AzureEntraFederationCredentialProviderIntegrationDtoConverter))]
 public record AzureEntraFederationCredentialProviderIntegrationDto
 {
-    public required CredentialProviderIntegrationDto CredentialProviderIntegrationDto { get; init; }
+    public required CredentialProviderIntegrationDto CredentialProviderIntegrationDto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required AzureEntraFederationCredentialProviderIntegrationDtoProperties AzureEntraFederationCredentialProviderIntegrationDtoProperties { get; init; }
+    public required AzureEntraFederationCredentialProviderIntegrationDtoProperties AzureEntraFederationCredentialProviderIntegrationDtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out CredentialProviderIntegrationDto credentialProviderIntegrationDto,
         out AzureEntraFederationCredentialProviderIntegrationDtoProperties azureEntraFederationCredentialProviderIntegrationDtoProperties)
@@ -59,12 +67,12 @@ file class AzureEntraFederationCredentialProviderIntegrationDtoConverter : JsonC
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
         writer.WriteUnwritten(
-            JsonSerializer.SerializeToElement(value.CredentialProviderIntegrationDto, options),
-            written);
-        writer.WriteUnwritten(
             JsonSerializer.SerializeToElement(
                 value.AzureEntraFederationCredentialProviderIntegrationDtoProperties,
                 options),
+            written);
+        writer.WriteUnwritten(
+            JsonSerializer.SerializeToElement(value.CredentialProviderIntegrationDto, options),
             written);
         writer.WriteEndObject();
     }

@@ -13,21 +13,33 @@ public record AgentControllerTlsCertificateDto
     /// Subject of the Certificate
     /// </summary>
     [JsonPropertyName("subject")]
-    public required string Subject { get; init; }
+    public required string Subject
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Serial Number of the Certificate
     /// </summary>
     [JsonPropertyName("serialNumber")]
     [MinLength(1)]
-    public required string SerialNumber { get; init; }
+    public required string SerialNumber
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Thumbprint of the Certificate
     /// </summary>
     [JsonPropertyName("thumbprint")]
     [MinLength(1)]
-    public required string Thumbprint { get; init; }
+    public required string Thumbprint
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Creation Timestamp of the Certificate
@@ -46,7 +58,11 @@ public record AgentControllerTlsCertificateDto
     /// </summary>
     [JsonPropertyName("hostName")]
     [MinLength(1)]
-    public required string HostName { get; init; }
+    public required string HostName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Creation Timestamp for this Agent Controller TLS Certificate

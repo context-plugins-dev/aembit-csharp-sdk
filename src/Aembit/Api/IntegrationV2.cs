@@ -30,7 +30,7 @@ public sealed class IntegrationV2
     /// Delete an Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteIntegration2Error"/> when the server returns an error response.</exception>
@@ -60,7 +60,7 @@ public sealed class IntegrationV2
     /// Get an Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV2IntegrationsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetIntegration2Error"/> when the server returns an error response.</exception>
@@ -87,7 +87,7 @@ public sealed class IntegrationV2
     /// Get a page of Integrations
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IntegrationV2DtoIntegrationListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetIntegrations2Error"/> when the server returns an error response.</exception>
@@ -119,7 +119,7 @@ public sealed class IntegrationV2
     /// Patch an Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV2IntegrationsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchIntegration2Error"/> when the server returns an error response.</exception>
@@ -149,7 +149,7 @@ public sealed class IntegrationV2
     /// Create an Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV2IntegrationsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostIntegration2Error"/> when the server returns an error response.</exception>
@@ -179,7 +179,7 @@ public sealed class IntegrationV2
     /// Update an Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV2IntegrationsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutIntegration2Error"/> when the server returns an error response.</exception>

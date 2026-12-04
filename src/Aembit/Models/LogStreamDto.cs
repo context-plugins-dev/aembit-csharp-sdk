@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 
 namespace Aembit.Models;
 
@@ -23,7 +24,11 @@ public record LogStreamDto
     /// </summary>
     [JsonPropertyName("name")]
     [StringLength(128, MinimumLength = 1)]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Description of the Entity
@@ -67,7 +72,11 @@ public record LogStreamDto
     /// </summary>
     [JsonPropertyName("dataType")]
     [MinLength(1)]
-    public required string DataType { get; init; }
+    public required string DataType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Log Stream In Progress Transaction Count
@@ -89,4 +98,52 @@ public record LogStreamDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("erroredTransactionCount")]
     public int? ErroredTransactionCount { get; init; }
+
+    public virtual bool Equals(LogStreamDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Type.ValueEquals(other.Type)
+            && ExternalId.ValueEquals(other.ExternalId)
+            && Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && IsActive.ValueEquals(other.IsActive)
+            && Tags.ValueEquals(other.Tags)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && ModifiedAt.ValueEquals(other.ModifiedAt)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && ModifiedBy.ValueEquals(other.ModifiedBy)
+            && Id.ValueEquals(other.Id)
+            && DataType.ValueEquals(other.DataType)
+            && InProgTransactionCount.ValueEquals(other.InProgTransactionCount)
+            && CompletedTransactionCount.ValueEquals(other.CompletedTransactionCount)
+            && ErroredTransactionCount.ValueEquals(other.ErroredTransactionCount);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Type);
+        hash.AddValue(ExternalId);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(IsActive);
+        hash.AddValue(Tags);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(ModifiedAt);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(ModifiedBy);
+        hash.AddValue(Id);
+        hash.AddValue(DataType);
+        hash.AddValue(InProgTransactionCount);
+        hash.AddValue(CompletedTransactionCount);
+        hash.AddValue(ErroredTransactionCount);
+
+        return hash.ToHashCode();
+    }
 }

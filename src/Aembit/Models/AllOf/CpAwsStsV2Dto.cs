@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(CpAwsStsV2DtoConverter))]
 public record CpAwsStsV2Dto
 {
-    public required CredentialProviderV2Dto CredentialProviderV2Dto { get; init; }
+    public required CredentialProviderV2Dto CredentialProviderV2Dto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required CpAwsStsV2DtoProperties CpAwsStsV2DtoProperties { get; init; }
+    public required CpAwsStsV2DtoProperties CpAwsStsV2DtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out CredentialProviderV2Dto credentialProviderV2Dto,
         out CpAwsStsV2DtoProperties cpAwsStsV2DtoProperties)
@@ -49,8 +57,8 @@ file class CpAwsStsV2DtoConverter : JsonConverter<CpAwsStsV2Dto>
     {
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
-        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.CredentialProviderV2Dto, options), written);
         writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.CpAwsStsV2DtoProperties, options), written);
+        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.CredentialProviderV2Dto, options), written);
         writer.WriteEndObject();
     }
 }

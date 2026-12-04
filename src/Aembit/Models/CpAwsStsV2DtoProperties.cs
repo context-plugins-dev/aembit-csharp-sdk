@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
@@ -10,7 +11,11 @@ public record CpAwsStsV2DtoProperties
     /// </summary>
     [JsonPropertyName("awsIAMRoleArn")]
     [MinLength(1)]
-    public required string AwsIamRoleArn { get; init; }
+    public required string AwsIamRoleArn
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Access token lifetime (in seconds)

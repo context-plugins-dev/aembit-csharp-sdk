@@ -31,7 +31,7 @@ public sealed class CredentialProviderIntegration
     /// Delete a Credential Provider Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteCredentialProviderIntegrationError"/> when the server returns an error response.</exception>
@@ -58,7 +58,7 @@ public sealed class CredentialProviderIntegration
     /// Get a Credential Provider Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1CredentialIntegrationsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetCredentialProviderIntegrationError"/> when the server returns an error response.</exception>
@@ -85,7 +85,7 @@ public sealed class CredentialProviderIntegration
     /// Get a list of Credential Provider Integrations by type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="GuidStringKeyValuePairDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetCredentialProviderIntegrationListError"/> when the server returns an error response.</exception>
@@ -112,7 +112,7 @@ public sealed class CredentialProviderIntegration
     /// Get a page of Credential Provider Integrations
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ListCredentialProviderIntegrationDtoListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetCredentialProviderIntegrationsError"/> when the server returns an error response.</exception>
@@ -145,7 +145,7 @@ public sealed class CredentialProviderIntegration
     /// Patch a Credential Provider Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1CredentialIntegrationsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchCredentialProviderIntegrationError"/> when the server returns an error response.</exception>
@@ -172,7 +172,7 @@ public sealed class CredentialProviderIntegration
     /// Create a Credential Provider Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1CredentialIntegrationsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostCredentialProviderIntegrationError"/> when the server returns an error response.</exception>
@@ -199,7 +199,7 @@ public sealed class CredentialProviderIntegration
     /// Update a Credential Provider Integration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1CredentialIntegrationsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutCredentialProviderIntegrationError"/> when the server returns an error response.</exception>

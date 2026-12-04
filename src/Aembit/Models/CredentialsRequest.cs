@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using Aembit.Models.Enums;
 
@@ -16,26 +17,38 @@ public record CredentialsRequest
     /// These fields are evaluated as part of access policy matching for the credentials request.
     /// </summary>
     [JsonPropertyName("client")]
-    public required ClientWorkloadDetails1AembitEdgeCredentialsApi Client { get; init; }
+    public required ClientWorkloadDetailsCredentialsRequest Client
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Target resource details for which the credential is being requested.
     /// </summary>
     [JsonPropertyName("server")]
-    public required ServerWorkloadDetails1 Server { get; init; }
+    public required ServerWorkloadDetailsCredentialsRequest Server
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Type of credential being requested from your configured Credential Provider
     /// </summary>
     [JsonPropertyName("credentialType")]
-    public required CredentialProviderTypes2 CredentialType { get; init; }
+    public required CredentialProviderTypesCredentialsRequest CredentialType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Filter values to be used if your access policy is configured with multiple credential providers
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("connectionMetadata")]
-    public ConnectionMetadata1? ConnectionMetadata { get; init; }
+    public ConnectionMetadataCredentialsRequest? ConnectionMetadata { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("certSigningRequest")]

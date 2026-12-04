@@ -30,7 +30,7 @@ public sealed class SsoIdentityProvider
     /// Delete a SSO Identity Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteIdentityProviderError"/> when the server returns an error response.</exception>
@@ -57,7 +57,7 @@ public sealed class SsoIdentityProvider
     /// Get a SSO Identity Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1SsoIdpsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetIdentityProviderError"/> when the server returns an error response.</exception>
@@ -84,7 +84,7 @@ public sealed class SsoIdentityProvider
     /// Verify the SSO Identity Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="GenericResponseDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetIdentityProviderVerificationError"/> when the server returns an error response.</exception>
@@ -111,7 +111,7 @@ public sealed class SsoIdentityProvider
     /// Get a page of SSO Identity Providers
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SsoIdentityProviderDtoListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetIdentityProvidersError"/> when the server returns an error response.</exception>
@@ -144,7 +144,7 @@ public sealed class SsoIdentityProvider
     /// Patch a SSO Identity Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1SsoIdpsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchIdentityProviderError"/> when the server returns an error response.</exception>
@@ -171,7 +171,7 @@ public sealed class SsoIdentityProvider
     /// Create a SSO Identity Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1SsoIdpsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostIdentityProviderError"/> when the server returns an error response.</exception>
@@ -198,7 +198,7 @@ public sealed class SsoIdentityProvider
     /// Update a SSO Identity Provider
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1SsoIdpsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutIdentityProviderError"/> when the server returns an error response.</exception>

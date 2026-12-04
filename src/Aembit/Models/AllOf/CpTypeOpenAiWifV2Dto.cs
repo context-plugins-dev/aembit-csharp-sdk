@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(CpTypeOpenAiWifV2DtoConverter))]
 public record CpTypeOpenAiWifV2Dto
 {
-    public required CredentialProviderV2Dto CredentialProviderV2Dto { get; init; }
+    public required CredentialProviderV2Dto CredentialProviderV2Dto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required CpTypeOpenAiWifV2DtoProperties CpTypeOpenAiWifV2DtoProperties { get; init; }
+    public required CpTypeOpenAiWifV2DtoProperties CpTypeOpenAiWifV2DtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out CredentialProviderV2Dto credentialProviderV2Dto,
         out CpTypeOpenAiWifV2DtoProperties cpTypeOpenAiWifV2DtoProperties)
@@ -53,10 +61,10 @@ file class CpTypeOpenAiWifV2DtoConverter : JsonConverter<CpTypeOpenAiWifV2Dto>
     {
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
-        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.CredentialProviderV2Dto, options), written);
         writer.WriteUnwritten(
             JsonSerializer.SerializeToElement(value.CpTypeOpenAiWifV2DtoProperties, options),
             written);
+        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.CredentialProviderV2Dto, options), written);
         writer.WriteEndObject();
     }
 }

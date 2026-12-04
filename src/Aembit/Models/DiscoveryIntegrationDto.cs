@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 using Aembit.Core.Validation.Attributes;
 
 namespace Aembit.Models;
@@ -20,7 +21,11 @@ public record DiscoveryIntegrationDto
     /// </summary>
     [JsonPropertyName("name")]
     [StringLength(128, MinimumLength = 1)]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Description of the Entity
@@ -63,7 +68,11 @@ public record DiscoveryIntegrationDto
 
     [JsonPropertyName("type")]
     [MinLength(1)]
-    public required string Type { get; init; }
+    public required string Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("syncFrequencySeconds")]
     [Minimum(300)]
@@ -80,9 +89,67 @@ public record DiscoveryIntegrationDto
 
     [JsonPropertyName("endpoint")]
     [MinLength(1)]
-    public required string Endpoint { get; init; }
+    public required string Endpoint
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("discoveryIntegrationJSON")]
     [MinLength(1)]
-    public required string DiscoveryIntegrationJson { get; init; }
+    public required string DiscoveryIntegrationJson
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    public virtual bool Equals(DiscoveryIntegrationDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ExternalId.ValueEquals(other.ExternalId)
+            && Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && IsActive.ValueEquals(other.IsActive)
+            && Tags.ValueEquals(other.Tags)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && ModifiedAt.ValueEquals(other.ModifiedAt)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && ModifiedBy.ValueEquals(other.ModifiedBy)
+            && ResourceSet.ValueEquals(other.ResourceSet)
+            && Type.ValueEquals(other.Type)
+            && SyncFrequencySeconds.ValueEquals(other.SyncFrequencySeconds)
+            && LastSync.ValueEquals(other.LastSync)
+            && LastSyncStatus.ValueEquals(other.LastSyncStatus)
+            && Endpoint.ValueEquals(other.Endpoint)
+            && DiscoveryIntegrationJson.ValueEquals(other.DiscoveryIntegrationJson);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ExternalId);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(IsActive);
+        hash.AddValue(Tags);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(ModifiedAt);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(ModifiedBy);
+        hash.AddValue(ResourceSet);
+        hash.AddValue(Type);
+        hash.AddValue(SyncFrequencySeconds);
+        hash.AddValue(LastSync);
+        hash.AddValue(LastSyncStatus);
+        hash.AddValue(Endpoint);
+        hash.AddValue(DiscoveryIntegrationJson);
+
+        return hash.ToHashCode();
+    }
 }

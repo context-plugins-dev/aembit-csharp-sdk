@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
@@ -10,7 +11,11 @@ public record CpTypeJwtTokenV2DtoProperties
     /// </summary>
     [JsonPropertyName("tokenConfiguration")]
     [MinLength(1)]
-    public required string TokenConfiguration { get; init; }
+    public required string TokenConfiguration
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Access token lifetime (in seconds)
@@ -23,21 +28,33 @@ public record CpTypeJwtTokenV2DtoProperties
     /// </summary>
     [JsonPropertyName("algorithmType")]
     [MinLength(1)]
-    public required string AlgorithmType { get; init; }
+    public required string AlgorithmType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Issuer of the access token
     /// </summary>
     [JsonPropertyName("issuer")]
     [MinLength(1)]
-    public required string Issuer { get; init; }
+    public required string Issuer
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Subject of the access token
     /// </summary>
     [JsonPropertyName("subject")]
     [MinLength(1)]
-    public required string Subject { get; init; }
+    public required string Subject
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("keyContent")]

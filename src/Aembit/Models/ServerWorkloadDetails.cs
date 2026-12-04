@@ -13,7 +13,7 @@ public record ServerWorkloadDetails
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("transportProtocol")]
-    public TransportProtocol2? TransportProtocol { get; init; }
+    public TransportProtocolServerWorkloadDetails? TransportProtocol { get; init; }
 
     /// <summary>
     /// The hostname, IP address, or FQDN of the target resource

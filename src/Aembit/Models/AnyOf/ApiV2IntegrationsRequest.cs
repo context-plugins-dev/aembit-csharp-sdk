@@ -90,6 +90,58 @@ public record ApiV2IntegrationsRequest
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(ApiV2IntegrationsRequest)} holds no value.");
     }
+
+    public virtual bool Equals(ApiV2IntegrationsRequest? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetIntegrationV2Dto(out var value) => other.TryGetIntegrationV2Dto(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetCrowdStrikeIntegrationDto(out var value) => other.TryGetCrowdStrikeIntegrationDto(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetWizIntegrationDto(out var value) => other.TryGetWizIntegrationDto(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetIntegrationV2Dto(out var integrationV2DtoValue))
+        {
+            hash.Add(0);
+            hash.AddValue(integrationV2DtoValue);
+        }
+        else if (TryGetCrowdStrikeIntegrationDto(out var crowdStrikeIntegrationDtoValue))
+        {
+            hash.Add(1);
+            hash.AddValue(crowdStrikeIntegrationDtoValue);
+        }
+        else if (TryGetWizIntegrationDto(out var wizIntegrationDtoValue))
+        {
+            hash.Add(2);
+            hash.AddValue(wizIntegrationDtoValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(3);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class ApiV2IntegrationsRequestConverter : JsonConverter<ApiV2IntegrationsRequest>

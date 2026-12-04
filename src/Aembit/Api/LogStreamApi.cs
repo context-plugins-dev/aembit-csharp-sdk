@@ -30,7 +30,7 @@ public sealed class LogStreamApi
     /// Delete a Log Stream
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteLogStreamError"/> when the server returns an error response.</exception>
@@ -57,7 +57,7 @@ public sealed class LogStreamApi
     /// Get a Log Stream
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1LogStreamsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetLogStreamError"/> when the server returns an error response.</exception>
@@ -84,7 +84,7 @@ public sealed class LogStreamApi
     /// Get a page of Log Streams
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="LogStreamListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetLogStreamsError"/> when the server returns an error response.</exception>
@@ -116,7 +116,7 @@ public sealed class LogStreamApi
     /// Patch a Log Stream
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1LogStreamsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchLogStreamError"/> when the server returns an error response.</exception>
@@ -143,7 +143,7 @@ public sealed class LogStreamApi
     /// Create a Log Stream
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1LogStreamsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostLogStreamError"/> when the server returns an error response.</exception>
@@ -170,7 +170,7 @@ public sealed class LogStreamApi
     /// Update a Log Stream
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1LogStreamsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutLogStreamError"/> when the server returns an error response.</exception>

@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(WizAccessConditionDtoConverter))]
 public record WizAccessConditionDto
 {
-    public required AccessConditionV2Dto AccessConditionV2Dto { get; init; }
+    public required AccessConditionV2Dto AccessConditionV2Dto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required WizAccessConditionDtoProperties WizAccessConditionDtoProperties { get; init; }
+    public required WizAccessConditionDtoProperties WizAccessConditionDtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out AccessConditionV2Dto accessConditionV2Dto,
         out WizAccessConditionDtoProperties wizAccessConditionDtoProperties)
@@ -52,10 +60,10 @@ file class WizAccessConditionDtoConverter : JsonConverter<WizAccessConditionDto>
     {
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
-        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.AccessConditionV2Dto, options), written);
         writer.WriteUnwritten(
             JsonSerializer.SerializeToElement(value.WizAccessConditionDtoProperties, options),
             written);
+        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.AccessConditionV2Dto, options), written);
         writer.WriteEndObject();
     }
 }

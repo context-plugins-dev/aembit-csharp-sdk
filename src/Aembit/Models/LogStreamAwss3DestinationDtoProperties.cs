@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
@@ -11,12 +12,20 @@ public record LogStreamAwss3DestinationDtoProperties
     [JsonPropertyName("s3BucketRegion")]
     [StringLength(30, MinimumLength = 8)]
     [RegularExpression("^[a-z\\-\\d]+$")]
-    public required string S3BucketRegion { get; init; }
+    public required string S3BucketRegion
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("s3BucketName")]
     [StringLength(63, MinimumLength = 3)]
     [RegularExpression("^[a-z\\d]+[a-z\\-\\.\\d]*[a-z\\d]+$")]
-    public required string S3BucketName { get; init; }
+    public required string S3BucketName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("s3PathPrefix")]

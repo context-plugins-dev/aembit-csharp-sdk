@@ -8,7 +8,7 @@
 | --- | --- |
 | SDK display name | Aembit |
 | Root namespace | `Aembit` |
-| Target framework | `netstandard2.0` (C# `LangVersion 14`, `Nullable enable`) |
+| Target frameworks | `net10.0`, `netstandard2.0` (C# `LangVersion 14`, `Nullable enable`) |
 | API spec version | `v1` |
 | Generator | APIMatic |
 
@@ -21,7 +21,7 @@ All `Source` paths on this map and its sub-pages are relative to the **SDK root*
 ## Getting a client
 
 ```csharp
-var httpClient = new HttpClient();
+var httpClient = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
 // TODO: configure more client options here
 var options = new AembitClientOptions
 {
@@ -55,7 +55,8 @@ All `AembitClientOptions` properties (source: `src/Aembit/AembitClientOptions.cs
 | `Logging` | `LoggingOptions` |
 | `TimeProvider` | `TimeProvider` |
 | `Server` | `ServerOptions` |
-| `StreamReadTimeout` | `TimeSpan?` |
+| `Timeout` | `TimeSpan` |
+| `StreamReadTimeout` | `TimeSpan` |
 | `Hooks` | `IReadOnlyList<SdkHook>` |
 | `BearerAuth` | `string?` |
 | `BearerAuthProvider` | `CredentialProvider<string>?` |
@@ -64,19 +65,16 @@ All `AembitClientOptions` properties (source: `src/Aembit/AembitClientOptions.cs
 
 `ServerEnvironment` (source: `src/Aembit/Servers/ServerEnvironment.cs`, namespace `Aembit.Servers`)
 
-`RetryOptions` members (namespace `Aembit.Core.Configuration` — add `using Aembit.Core.Configuration;`; source: `src/Aembit/Core/Configuration/RetryOptions.cs`; all members are `required`, so build a full instance or start from `RetryOptions.Default()`):
+`RetryOptions` members (namespace `Aembit.Core.Configuration` — add `using Aembit.Core.Configuration;`; source: `src/Aembit/Core/Configuration/RetryOptions.cs`; every member has a default, so set only what you change, and `RetryOptions.Disabled()` turns retries off):
 
-| Member | Type |
-| --- | --- |
-| `StatusCodesToRetry` | `IReadOnlyList<HttpStatusCode>` |
-| `HttpMethodsToRetry` | `IReadOnlyList<HttpMethod>` |
-| `MaxRetries` | `int` |
-| `Delay` | `TimeSpan` |
-| `Timeout` | `TimeSpan?` |
-| `BackOffFactor` | `int` |
-| `UseExponentialBackoff` | `bool` |
-| `MaxJitter` | `TimeSpan` |
-| `OnRetry` | `Action<RetryAttempt>?` |
+| Member | Type | Default |
+| --- | --- | --- |
+| `StatusCodesToRetry` | `IReadOnlyList<HttpStatusCode>` | 408, 425, 429, 500, 502, 503, 504 |
+| `IdempotentMethods` | `IReadOnlyList<HttpMethod>` | `GET`, `HEAD`, `PUT`, `DELETE`, `OPTIONS` |
+| `MaxRetries` | `int` | 3 |
+| `Delay` | `TimeSpan` | 1 s |
+| `BackoffFactor` | `double` | 2 |
+| `MaxJitter` | `TimeSpan` | 500 ms |
 
 ---
 
@@ -197,7 +195,7 @@ Each links to a sub-page with one row per operation: signature, the request reco
 
 | Group | Count | Directory (file = `<TypeName>.cs`) |
 | --- | --- | --- |
-| Records (plain `record` data models) | 228 | `src/Aembit/Models/` |
+| Records (plain `record` data models) | 233 | `src/Aembit/Models/` |
 | Unions (`AnyOf`) — variant factories + `TryGet…` + `Match` | 21 | `src/Aembit/Models/AnyOf/` |
 | Compositions (`AllOf`) — constituent types as `required` properties | 30 | `src/Aembit/Models/AllOf/` |
 | Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 11 | `src/Aembit/Models/Enums/` |
@@ -250,5 +248,5 @@ A required credential you never configured fails the call with `AuthSchemeExcept
 
 `Default` · `Production` template variables: `{tenant}` defaults to `"tenant"` — override `options.Server.Default.Production.Tenant`.
 
-Retry/resilience is configurable via `options.Retry` (`RetryOptions`, backed by Polly).
+Retry/resilience is configurable via `options.Retry` (`RetryOptions`) and `options.Timeout`, the per-attempt timeout.
 

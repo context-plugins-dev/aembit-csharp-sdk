@@ -30,7 +30,7 @@ public sealed class ClientWorkload
     /// Delete a Client Workload
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteClientWorkloadError"/> when the server returns an error response.</exception>
@@ -59,7 +59,7 @@ public sealed class ClientWorkload
     /// <summary>
     /// Get Client Identifier List
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="ClientIdentifierExternalDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetClientIdentifiersError"/> when the server returns an error response.</exception>
@@ -85,7 +85,7 @@ public sealed class ClientWorkload
     /// Get a Client Workload
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ClientWorkloadExternalDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetClientWorkloadError"/> when the server returns an error response.</exception>
@@ -112,7 +112,7 @@ public sealed class ClientWorkload
     /// Get a page of Client Workloads
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ClientWorkloadListDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetClientWorkloadsError"/> when the server returns an error response.</exception>
@@ -145,7 +145,7 @@ public sealed class ClientWorkload
     /// Patch a Client Workload
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ClientWorkloadExternalDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchClientWorkloadError"/> when the server returns an error response.</exception>
@@ -175,7 +175,7 @@ public sealed class ClientWorkload
     /// Create a Client Workload
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ClientWorkloadExternalDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostClientWorkloadError"/> when the server returns an error response.</exception>
@@ -205,7 +205,7 @@ public sealed class ClientWorkload
     /// Update a Client Workload
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ClientWorkloadExternalDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutClientWorkloadError"/> when the server returns an error response.</exception>

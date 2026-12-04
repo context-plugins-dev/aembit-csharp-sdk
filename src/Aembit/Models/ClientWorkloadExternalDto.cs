@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 
 namespace Aembit.Models;
 
@@ -16,7 +17,11 @@ public record ClientWorkloadExternalDto
     /// </summary>
     [JsonPropertyName("name")]
     [StringLength(128, MinimumLength = 1)]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Description of the Entity
@@ -89,4 +94,54 @@ public record ClientWorkloadExternalDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("ssoIdentityProviders")]
     public IReadOnlyList<Guid>? SsoIdentityProviders { get; init; }
+
+    public virtual bool Equals(ClientWorkloadExternalDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ExternalId.ValueEquals(other.ExternalId)
+            && Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && IsActive.ValueEquals(other.IsActive)
+            && Tags.ValueEquals(other.Tags)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && ModifiedAt.ValueEquals(other.ModifiedAt)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && ModifiedBy.ValueEquals(other.ModifiedBy)
+            && ResourceSet.ValueEquals(other.ResourceSet)
+            && Identities.ValueEquals(other.Identities)
+            && StandaloneCertificateAuthority.ValueEquals(other.StandaloneCertificateAuthority)
+            && EnforceSso.ValueEquals(other.EnforceSso)
+            && Type.ValueEquals(other.Type)
+            && AccessPolicyCount.ValueEquals(other.AccessPolicyCount)
+            && SsoIdentityProviders.ValueEquals(other.SsoIdentityProviders);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ExternalId);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(IsActive);
+        hash.AddValue(Tags);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(ModifiedAt);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(ModifiedBy);
+        hash.AddValue(ResourceSet);
+        hash.AddValue(Identities);
+        hash.AddValue(StandaloneCertificateAuthority);
+        hash.AddValue(EnforceSso);
+        hash.AddValue(Type);
+        hash.AddValue(AccessPolicyCount);
+        hash.AddValue(SsoIdentityProviders);
+
+        return hash.ToHashCode();
+    }
 }

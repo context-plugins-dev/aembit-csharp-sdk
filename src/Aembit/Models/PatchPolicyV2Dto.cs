@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 
 namespace Aembit.Models;
 
@@ -80,4 +81,42 @@ public record PatchPolicyV2Dto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("contentSecurity")]
     public IReadOnlyList<Guid>? ContentSecurity { get; init; }
+
+    public virtual bool Equals(PatchPolicyV2Dto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && IsActive.ValueEquals(other.IsActive)
+            && Tags.ValueEquals(other.Tags)
+            && ClientWorkload.ValueEquals(other.ClientWorkload)
+            && ServerWorkload.ValueEquals(other.ServerWorkload)
+            && CredentialProviders.ValueEquals(other.CredentialProviders)
+            && TrustProviders.ValueEquals(other.TrustProviders)
+            && AccessConditions.ValueEquals(other.AccessConditions)
+            && ContentSecurity.ValueEquals(other.ContentSecurity);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(IsActive);
+        hash.AddValue(Tags);
+        hash.AddValue(ClientWorkload);
+        hash.AddValue(ServerWorkload);
+        hash.AddValue(CredentialProviders);
+        hash.AddValue(TrustProviders);
+        hash.AddValue(AccessConditions);
+        hash.AddValue(ContentSecurity);
+
+        return hash.ToHashCode();
+    }
 }

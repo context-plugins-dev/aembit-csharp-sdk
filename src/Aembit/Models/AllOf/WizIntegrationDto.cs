@@ -12,9 +12,17 @@ namespace Aembit.Models.AllOf;
 [JsonConverter(typeof(WizIntegrationDtoConverter))]
 public record WizIntegrationDto
 {
-    public required IntegrationV2Dto IntegrationV2Dto { get; init; }
+    public required IntegrationV2Dto IntegrationV2Dto
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
-    public required WizIntegrationDtoProperties WizIntegrationDtoProperties { get; init; }
+    public required WizIntegrationDtoProperties WizIntegrationDtoProperties
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public void Deconstruct(out IntegrationV2Dto integrationV2Dto,
         out WizIntegrationDtoProperties wizIntegrationDtoProperties)
@@ -50,8 +58,8 @@ file class WizIntegrationDtoConverter : JsonConverter<WizIntegrationDto>
     {
         writer.WriteStartObject();
         var written = new HashSet<string>(StringComparer.Ordinal);
-        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.IntegrationV2Dto, options), written);
         writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.WizIntegrationDtoProperties, options), written);
+        writer.WriteUnwritten(JsonSerializer.SerializeToElement(value.IntegrationV2Dto, options), written);
         writer.WriteEndObject();
     }
 }

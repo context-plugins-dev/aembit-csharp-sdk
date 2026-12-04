@@ -20,7 +20,11 @@ public record PolicyCredentialMappingDto
     /// Mapping Type
     /// </summary>
     [JsonPropertyName("mappingType")]
-    public required PolicyCredentialProviderMappingTypes2 MappingType { get; init; }
+    public required PolicyCredentialProviderMappingTypesPolicyCredentialMappingDto MappingType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// AWS Access Key Id

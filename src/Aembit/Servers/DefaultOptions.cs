@@ -10,7 +10,7 @@ public class DefaultOptions
         environment.Match(() => new UrlTemplate(
             Production.BaseUrl,
             path,
-            [TemplateParam.ForServer("tenant", Production.Tenant)]));
+            [new ServerVariable("tenant", Production.Tenant)]));
 
     public class ProductionOptions
     {

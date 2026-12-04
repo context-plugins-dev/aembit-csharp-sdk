@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using Aembit.Core.Validation;
@@ -12,7 +13,11 @@ public record CpTypeGoogleWorkflowIdFederationV2DtoProperties
     /// </summary>
     [JsonPropertyName("audience")]
     [MinLength(1)]
-    public required string Audience { get; init; }
+    public required string Audience
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Service account email
@@ -20,7 +25,11 @@ public record CpTypeGoogleWorkflowIdFederationV2DtoProperties
     [JsonPropertyName("serviceAccountEmail")]
     [MinLength(1)]
     [Format(FormatKind.Email)]
-    public required string ServiceAccountEmail { get; init; }
+    public required string ServiceAccountEmail
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Access token lifetime (in seconds)

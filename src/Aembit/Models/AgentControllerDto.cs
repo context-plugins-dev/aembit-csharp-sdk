@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Aembit.Core.Extensions;
 
 namespace Aembit.Models;
 
@@ -50,7 +51,11 @@ public record AgentControllerDto
     /// </summary>
     [JsonPropertyName("name")]
     [StringLength(128, MinimumLength = 1)]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Description of the Agent Controller
@@ -85,7 +90,7 @@ public record AgentControllerDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("trustProvider")]
-    public TrustProviderDto2? TrustProvider { get; init; }
+    public TrustProviderDtoAgentControllerDto? TrustProvider { get; init; }
 
     /// <summary>
     /// Agent Controller modification Timestamp
@@ -122,4 +127,54 @@ public record AgentControllerDto
     [JsonPropertyName("allowedTlsHostname")]
     [MaxLength(256)]
     public string? AllowedTlsHostname { get; init; }
+
+    public virtual bool Equals(AgentControllerDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && ExternalId.ValueEquals(other.ExternalId)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && Version.ValueEquals(other.Version)
+            && IsActive.ValueEquals(other.IsActive)
+            && Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && Tags.ValueEquals(other.Tags)
+            && TlsCertificates.ValueEquals(other.TlsCertificates)
+            && TrustProviderId.ValueEquals(other.TrustProviderId)
+            && TrustProvider.ValueEquals(other.TrustProvider)
+            && ModifiedAt.ValueEquals(other.ModifiedAt)
+            && IsHealthy.ValueEquals(other.IsHealthy)
+            && LastReportedUptime.ValueEquals(other.LastReportedUptime)
+            && LastReportedHealthTime.ValueEquals(other.LastReportedHealthTime)
+            && AllowedTlsHostname.ValueEquals(other.AllowedTlsHostname);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(ExternalId);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(Version);
+        hash.AddValue(IsActive);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(Tags);
+        hash.AddValue(TlsCertificates);
+        hash.AddValue(TrustProviderId);
+        hash.AddValue(TrustProvider);
+        hash.AddValue(ModifiedAt);
+        hash.AddValue(IsHealthy);
+        hash.AddValue(LastReportedUptime);
+        hash.AddValue(LastReportedHealthTime);
+        hash.AddValue(AllowedTlsHostname);
+
+        return hash.ToHashCode();
+    }
 }

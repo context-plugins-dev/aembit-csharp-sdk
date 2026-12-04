@@ -14,36 +14,39 @@ namespace Aembit.Models.AnyOf;
 [JsonConverter(typeof(ApiV1SsoIdpsRequestConverter))]
 public record ApiV1SsoIdpsRequest
 {
+    private readonly Optional<OidcIdentityProviderDto> _oidcIdentityProviderDtoValue;
+
     private readonly Optional<SsoIdentityProviderDto> _ssoIdentityProviderDtoValue;
 
     private readonly Optional<SamlIdentityProviderDto> _samlIdentityProviderDtoValue;
 
-    private readonly Optional<OidcIdentityProviderDto> _oidcIdentityProviderDtoValue;
-
     private readonly Optional<UnknownArm> _unknownValue;
 
-    private ApiV1SsoIdpsRequest(Optional<SsoIdentityProviderDto> ssoIdentityProviderDtoValue,
+    private ApiV1SsoIdpsRequest(Optional<OidcIdentityProviderDto> oidcIdentityProviderDtoValue,
+        Optional<SsoIdentityProviderDto> ssoIdentityProviderDtoValue,
         Optional<SamlIdentityProviderDto> samlIdentityProviderDtoValue,
-        Optional<OidcIdentityProviderDto> oidcIdentityProviderDtoValue,
         Optional<UnknownArm> unknownValue)
     {
+        _oidcIdentityProviderDtoValue = oidcIdentityProviderDtoValue;
         _ssoIdentityProviderDtoValue = ssoIdentityProviderDtoValue;
         _samlIdentityProviderDtoValue = samlIdentityProviderDtoValue;
-        _oidcIdentityProviderDtoValue = oidcIdentityProviderDtoValue;
         _unknownValue = unknownValue;
     }
 
+    public static ApiV1SsoIdpsRequest OidcIdentityProviderDto(OidcIdentityProviderDto value) =>
+        new(Optional<OidcIdentityProviderDto>.Some(value), default, default, default);
+
     public static ApiV1SsoIdpsRequest SsoIdentityProviderDto(SsoIdentityProviderDto value) =>
-        new(Optional<SsoIdentityProviderDto>.Some(value), default, default, default);
+        new(default, Optional<SsoIdentityProviderDto>.Some(value), default, default);
 
     public static ApiV1SsoIdpsRequest SamlIdentityProviderDto(SamlIdentityProviderDto value) =>
-        new(default, Optional<SamlIdentityProviderDto>.Some(value), default, default);
-
-    public static ApiV1SsoIdpsRequest OidcIdentityProviderDto(OidcIdentityProviderDto value) =>
-        new(default, default, Optional<OidcIdentityProviderDto>.Some(value), default);
+        new(default, default, Optional<SamlIdentityProviderDto>.Some(value), default);
 
     internal static ApiV1SsoIdpsRequest Unknown(JsonElement value) =>
         new(default, default, default, Optional<UnknownArm>.Some(new UnknownArm(value)));
+
+    public bool TryGetOidcIdentityProviderDto([NotNullWhen(true)] out OidcIdentityProviderDto? value) =>
+        _oidcIdentityProviderDtoValue.TryGetValue(out value);
 
     public bool TryGetSsoIdentityProviderDto([NotNullWhen(true)] out SsoIdentityProviderDto? value) =>
         _ssoIdentityProviderDtoValue.TryGetValue(out value);
@@ -51,48 +54,98 @@ public record ApiV1SsoIdpsRequest
     public bool TryGetSamlIdentityProviderDto([NotNullWhen(true)] out SamlIdentityProviderDto? value) =>
         _samlIdentityProviderDtoValue.TryGetValue(out value);
 
-    public bool TryGetOidcIdentityProviderDto([NotNullWhen(true)] out OidcIdentityProviderDto? value) =>
-        _oidcIdentityProviderDtoValue.TryGetValue(out value);
-
     public bool TryGetUnknown(out JsonElement value) => _unknownValue.TryGetValue(out value);
+
+    public static implicit operator ApiV1SsoIdpsRequest(OidcIdentityProviderDto value) =>
+        OidcIdentityProviderDto(value);
 
     public static implicit operator ApiV1SsoIdpsRequest(SsoIdentityProviderDto value) => SsoIdentityProviderDto(value);
 
     public static implicit operator ApiV1SsoIdpsRequest(SamlIdentityProviderDto value) =>
         SamlIdentityProviderDto(value);
 
-    public static implicit operator ApiV1SsoIdpsRequest(OidcIdentityProviderDto value) =>
-        OidcIdentityProviderDto(value);
-
-    public TResult Match<TResult>(Func<SsoIdentityProviderDto, TResult> onSsoIdentityProviderDto,
+    public TResult Match<TResult>(Func<OidcIdentityProviderDto, TResult> onOidcIdentityProviderDto,
+        Func<SsoIdentityProviderDto, TResult> onSsoIdentityProviderDto,
         Func<SamlIdentityProviderDto, TResult> onSamlIdentityProviderDto,
-        Func<OidcIdentityProviderDto, TResult> onOidcIdentityProviderDto,
         Func<JsonElement, TResult> otherwise) =>
         this switch
         {
+            _ when TryGetOidcIdentityProviderDto(out var oidcIdentityProviderDtoValue) => onOidcIdentityProviderDto(
+                oidcIdentityProviderDtoValue),
             _ when TryGetSsoIdentityProviderDto(out var ssoIdentityProviderDtoValue) => onSsoIdentityProviderDto(
                 ssoIdentityProviderDtoValue),
             _ when TryGetSamlIdentityProviderDto(out var samlIdentityProviderDtoValue) => onSamlIdentityProviderDto(
                 samlIdentityProviderDtoValue),
-            _ when TryGetOidcIdentityProviderDto(out var oidcIdentityProviderDtoValue) => onOidcIdentityProviderDto(
-                oidcIdentityProviderDtoValue),
             _ when TryGetUnknown(out var unknownValue) => otherwise(unknownValue),
             _ => throw new InvalidOperationException($"{nameof(ApiV1SsoIdpsRequest)} holds no value.")
         };
 
-    public void Match(Action<SsoIdentityProviderDto> onSsoIdentityProviderDto,
+    public void Match(Action<OidcIdentityProviderDto> onOidcIdentityProviderDto,
+        Action<SsoIdentityProviderDto> onSsoIdentityProviderDto,
         Action<SamlIdentityProviderDto> onSamlIdentityProviderDto,
-        Action<OidcIdentityProviderDto> onOidcIdentityProviderDto,
         Action<JsonElement> otherwise)
     {
-        if (TryGetSsoIdentityProviderDto(out var ssoIdentityProviderDtoValue)) onSsoIdentityProviderDto(
+        if (TryGetOidcIdentityProviderDto(out var oidcIdentityProviderDtoValue)) onOidcIdentityProviderDto(
+            oidcIdentityProviderDtoValue);
+        else if (TryGetSsoIdentityProviderDto(out var ssoIdentityProviderDtoValue)) onSsoIdentityProviderDto(
             ssoIdentityProviderDtoValue);
         else if (TryGetSamlIdentityProviderDto(out var samlIdentityProviderDtoValue)) onSamlIdentityProviderDto(
             samlIdentityProviderDtoValue);
-        else if (TryGetOidcIdentityProviderDto(out var oidcIdentityProviderDtoValue)) onOidcIdentityProviderDto(
-            oidcIdentityProviderDtoValue);
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(ApiV1SsoIdpsRequest)} holds no value.");
+    }
+
+    public virtual bool Equals(ApiV1SsoIdpsRequest? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetOidcIdentityProviderDto(out var value) => other.TryGetOidcIdentityProviderDto(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetSsoIdentityProviderDto(out var value) => other.TryGetSsoIdentityProviderDto(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetSamlIdentityProviderDto(out var value) => other.TryGetSamlIdentityProviderDto(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetOidcIdentityProviderDto(out var oidcIdentityProviderDtoValue))
+        {
+            hash.Add(0);
+            hash.AddValue(oidcIdentityProviderDtoValue);
+        }
+        else if (TryGetSsoIdentityProviderDto(out var ssoIdentityProviderDtoValue))
+        {
+            hash.Add(1);
+            hash.AddValue(ssoIdentityProviderDtoValue);
+        }
+        else if (TryGetSamlIdentityProviderDto(out var samlIdentityProviderDtoValue))
+        {
+            hash.Add(2);
+            hash.AddValue(samlIdentityProviderDtoValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(3);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
     }
 }
 
@@ -104,6 +157,10 @@ file sealed class ApiV1SsoIdpsRequestConverter : JsonConverter<ApiV1SsoIdpsReque
     {
         using var doc = JsonDocument.ParseValue(ref reader);
         var root = doc.RootElement;
+        if (JsonSerializer.TryDeserialize<OidcIdentityProviderDto>(root, options, out var oidcIdentityProviderDtoValue))
+        {
+            return ApiV1SsoIdpsRequest.OidcIdentityProviderDto(oidcIdentityProviderDtoValue);
+        }
         if (JsonSerializer.TryDeserialize<SsoIdentityProviderDto>(root, options, out var ssoIdentityProviderDtoValue))
         {
             return ApiV1SsoIdpsRequest.SsoIdentityProviderDto(ssoIdentityProviderDtoValue);
@@ -112,26 +169,22 @@ file sealed class ApiV1SsoIdpsRequestConverter : JsonConverter<ApiV1SsoIdpsReque
         {
             return ApiV1SsoIdpsRequest.SamlIdentityProviderDto(samlIdentityProviderDtoValue);
         }
-        if (JsonSerializer.TryDeserialize<OidcIdentityProviderDto>(root, options, out var oidcIdentityProviderDtoValue))
-        {
-            return ApiV1SsoIdpsRequest.OidcIdentityProviderDto(oidcIdentityProviderDtoValue);
-        }
         return ApiV1SsoIdpsRequest.Unknown(root);
     }
 
     public override void Write(Utf8JsonWriter writer, ApiV1SsoIdpsRequest value, JsonSerializerOptions options)
     {
-        if (value.TryGetSsoIdentityProviderDto(out var ssoIdentityProviderDtoValue))
+        if (value.TryGetOidcIdentityProviderDto(out var oidcIdentityProviderDtoValue))
+        {
+            JsonSerializer.Serialize(writer, oidcIdentityProviderDtoValue, options);
+        }
+        else if (value.TryGetSsoIdentityProviderDto(out var ssoIdentityProviderDtoValue))
         {
             JsonSerializer.Serialize(writer, ssoIdentityProviderDtoValue, options);
         }
         else if (value.TryGetSamlIdentityProviderDto(out var samlIdentityProviderDtoValue))
         {
             JsonSerializer.Serialize(writer, samlIdentityProviderDtoValue, options);
-        }
-        else if (value.TryGetOidcIdentityProviderDto(out var oidcIdentityProviderDtoValue))
-        {
-            JsonSerializer.Serialize(writer, oidcIdentityProviderDtoValue, options);
         }
         else if (value.TryGetUnknown(out var unknownValue))
         {
